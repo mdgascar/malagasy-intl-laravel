@@ -34,6 +34,7 @@ final class MdgUtilsServiceProvider extends ServiceProvider
         'mgSpell' => 'spell',
         'mgOrdinal' => 'ordinal',
         'mgDate' => 'date',
+        'mgTime' => 'time',
     ];
 
     public function register(): void

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MdgUtils\Laravel;
 
 use Mdgascar\MdgUtils\Ariary\Ariary;
+use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
 use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
 use Mdgascar\MdgUtils\Ariary\Grouping;
 use Mdgascar\MdgUtils\Ariary\SymbolPosition;
@@ -14,7 +15,8 @@ use Mdgascar\MdgUtils\MdgUtilsException;
 /**
  * How the app writes and reads Ariary amounts: the `ariary` section of config/mdg-utils.php.
  *
- * Writing follows the configured grouping, symbol position and decimal separator. Reading
+ * Writing follows the configured grouping, symbol position, decimal separator and currency
+ * display (symbol `Ar` or ISO code `MGA`). Reading
  * accepts every Malagasy separator (space or dot) unless the app writes English-style
  * amounts (`grouping` = `comma`), in which case it reads exactly that convention.
  */
@@ -23,11 +25,13 @@ final readonly class AriaryOptions
     public const string GROUPING = 'grouping';
     public const string SYMBOL_POSITION = 'symbol_position';
     public const string DECIMAL = 'decimal';
+    public const string CURRENCY_DISPLAY = 'currency_display';
 
     public function __construct(
         public Grouping $grouping = Grouping::DEFAULT,
         public SymbolPosition $symbolPosition = SymbolPosition::Before,
         public DecimalSeparator $decimal = DecimalSeparator::DEFAULT,
+        public CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol,
     ) {
         if ($grouping->value === $decimal->value) {
             throw new \InvalidArgumentException(\sprintf(
@@ -54,6 +58,7 @@ final readonly class AriaryOptions
             self::option($config, self::GROUPING, Grouping::DEFAULT),
             self::option($config, self::SYMBOL_POSITION, SymbolPosition::Before),
             self::option($config, self::DECIMAL, DecimalSeparator::DEFAULT),
+            self::option($config, self::CURRENCY_DISPLAY, CurrencyDisplay::Symbol),
         );
     }
 
@@ -62,7 +67,7 @@ final readonly class AriaryOptions
      */
     public function format(Ariary $amount): string
     {
-        return $amount->format($this->grouping, $this->symbolPosition, $this->decimal);
+        return $amount->format($this->grouping, $this->symbolPosition, $this->decimal, $this->currencyDisplay);
     }
 
     /**

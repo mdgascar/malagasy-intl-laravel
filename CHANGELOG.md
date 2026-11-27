@@ -4,6 +4,14 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.5.0
+
+Requires `mdgascar/mdg-utils` ^0.11 (spec 0.10.0).
+
+- `@mgTime($order->created_at)` prints `amin'ny roa sy sasany tolakandro`.
+- Config `mdg-utils.ariary.currency_display` (`MDG_UTILS_ARIARY_CURRENCY_DISPLAY`): `symbol`
+  (default, `Ar 1 500`) or `code` (`MGA 1 500`).
+
 ## 0.4.0
 
 Requires `mdgascar/mdg-utils` ^0.10 (spec 0.9.0).

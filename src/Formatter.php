@@ -7,6 +7,7 @@ namespace Mdgascar\MdgUtils\Laravel;
 use Mdgascar\MdgUtils\Ariary\Ariary;
 use Mdgascar\MdgUtils\Date\DateStyle;
 use Mdgascar\MdgUtils\Date\MalagasyDate;
+use Mdgascar\MdgUtils\Date\MalagasyTime;
 use Mdgascar\MdgUtils\Phone\PhoneNumber;
 use Mdgascar\MdgUtils\Phone\PhoneNumberFormat;
 use Mdgascar\MdgUtils\Words\NumberSystem;
@@ -75,6 +76,19 @@ final readonly class Formatter
             $date === null => self::NOTHING,
             $date instanceof \DateTimeInterface => MalagasyDate::fromDateTime($date)->format($style),
             default => MalagasyDate::fromString($date)->format($style),
+        };
+    }
+
+    /**
+     * `@mgTime($order->created_at)` prints `amin'ny roa sy sasany tolakandro`. Text must be a
+     * time such as `14:30`.
+     */
+    public function time(\DateTimeInterface|string|null $time): string
+    {
+        return match (true) {
+            $time === null => self::NOTHING,
+            $time instanceof \DateTimeInterface => MalagasyTime::fromDateTime($time)->spell(),
+            default => MalagasyTime::fromString($time)->spell(),
         };
     }
 }

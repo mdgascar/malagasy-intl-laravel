@@ -48,6 +48,8 @@ final class BladeTest extends TestCase
             ['v' => self::TRADITIONAL_NUMBER],
             'telo safatsiroa',
         ];
+        yield 'time from text' => ['@mgTime($v)', ['v' => '14:30'], 'amin&#039;ny roa sy sasany tolakandro'];
+        yield 'time from a DateTime' => ['@mgTime($v)', ['v' => new \DateTimeImmutable('2026-11-27 07:15')], 'amin&#039;ny fito sy fahefany maraina'];
         yield 'ordinal' => ['@mgOrdinal($v)', ['v' => self::ORDINAL_NUMBER], 'fahatelo'];
         yield 'ordinal of one' => ['@mgOrdinal($v)', ['v' => 1], 'voalohany'];
         yield 'date from a DateTime' => [
@@ -60,7 +62,7 @@ final class BladeTest extends TestCase
             ['v' => '2026-11-23'],
             '23/11/2026',
         ];
-        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)'] as $template) {
+        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)', '@mgTime($v)'] as $template) {
             yield "{$template} prints nothing for null" => [$template, ['v' => null], ''];
         }
     }

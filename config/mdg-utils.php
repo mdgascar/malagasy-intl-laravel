@@ -17,5 +17,8 @@ return [
         // Decimal separator: "comma" (Ar 1 500,50, the Malagasy default) or "dot".
         // It must differ from the grouping.
         'decimal' => env('MDG_UTILS_ARIARY_DECIMAL', 'comma'),
+
+        // "symbol" (Ar 1 500) or "code", the ISO 4217 code (MGA 1 500).
+        'currency_display' => env('MDG_UTILS_ARIARY_CURRENCY_DISPLAY', 'symbol'),
     ],
 ];
