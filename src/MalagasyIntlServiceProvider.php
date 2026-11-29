@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel;
+namespace Mdgascar\MalagasyIntl\Laravel;
 
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
@@ -10,24 +10,24 @@ use Illuminate\Contracts\Validation\Factory as ValidationFactory;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Validator;
-use Mdgascar\MdgUtils\Laravel\Rules\AriaryAmount;
-use Mdgascar\MdgUtils\Laravel\Rules\MalagasyPhone;
+use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
+use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 
 /**
  * Registered automatically by Laravel package discovery.
  */
-final class MdgUtilsServiceProvider extends ServiceProvider
+final class MalagasyIntlServiceProvider extends ServiceProvider
 {
     /** Config key and `vendor:publish` tag of the config. */
-    public const string NAME = 'mdg-utils';
+    public const string NAME = 'malagasy-intl';
     /** `vendor:publish` tag of the translations. */
     public const string LANG_TAG = self::NAME . '-lang';
 
-    private const string CONFIG_FILE = __DIR__ . '/../config/mdg-utils.php';
+    private const string CONFIG_FILE = __DIR__ . '/../config/malagasy-intl.php';
     private const string LANG_DIR = __DIR__ . '/../lang';
     private const string ARIARY_SECTION = self::NAME . '.ariary';
 
-    /** Blade directive name => Formatter method. */
+    /** Blade directive name => BladeDirectives method. */
     private const array DIRECTIVES = [
         'ariary' => 'ariary',
         'mgPhone' => 'phone',
@@ -42,21 +42,21 @@ final class MdgUtilsServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(self::CONFIG_FILE, self::NAME);
         $this->app->singleton(
-            AriaryOptions::class,
-            static function (Application $app): AriaryOptions {
+            AriaryFormatSettings::class,
+            static function (Application $app): AriaryFormatSettings {
                 $section = $app->make(Config::class)->get(self::ARIARY_SECTION);
 
-                return AriaryOptions::fromConfig(\is_array($section) ? $section : []);
+                return AriaryFormatSettings::fromConfig(\is_array($section) ? $section : []);
             },
         );
-        $this->app->singleton(Formatter::class);
+        $this->app->singleton(BladeDirectives::class);
     }
 
     public function boot(): void
     {
         $this->publishes([self::CONFIG_FILE => $this->app->configPath(self::NAME . '.php')], self::NAME);
-        $this->publishes([self::LANG_DIR => $this->app->langPath('vendor/' . Translation::NAMESPACE)], self::LANG_TAG);
-        $this->loadTranslationsFrom(self::LANG_DIR, Translation::NAMESPACE);
+        $this->publishes([self::LANG_DIR => $this->app->langPath('vendor/' . ValidationMessages::NAMESPACE)], self::LANG_TAG);
+        $this->loadTranslationsFrom(self::LANG_DIR, ValidationMessages::NAMESPACE);
         $this->callAfterResolving(ValidationFactory::class, $this->registerRules(...));
         self::registerBladeDirectives();
     }
@@ -68,7 +68,7 @@ final class MdgUtilsServiceProvider extends ServiceProvider
     {
         $rules = [
             MalagasyPhone::NAME => static fn(array $parameters): MalagasyPhone => MalagasyPhone::fromParameters($parameters),
-            AriaryAmount::NAME => fn(): AriaryAmount => new AriaryAmount($this->app->make(AriaryOptions::class)),
+            AriaryAmount::NAME => fn(): AriaryAmount => new AriaryAmount($this->app->make(AriaryFormatSettings::class)),
         ];
         foreach ($rules as $name => $rule) {
             $validation->extend($name, static fn(string $attribute, mixed $value, array $parameters): bool => $rule($parameters)->passes($value));
@@ -95,13 +95,13 @@ final class MdgUtilsServiceProvider extends ServiceProvider
         if ($message !== 'validation.' . $rule) {
             return $message;
         }
-        $translated = $validator->getTranslator()->get(Translation::validationKey(Translation::messageName($rule, $parameters)));
+        $translated = $validator->getTranslator()->get(ValidationMessages::validationKey(ValidationMessages::messageName($rule, $parameters)));
 
         return $validator->makeReplacements(\is_string($translated) ? $translated : $message, $attribute, $rule, $parameters);
     }
 
     private static function echo(string $method, string $expression): string
     {
-        return \sprintf('<?php echo e(app(\\%s::class)->%s(%s)); ?>', Formatter::class, $method, $expression);
+        return \sprintf('<?php echo e(app(\\%s::class)->%s(%s)); ?>', BladeDirectives::class, $method, $expression);
     }
 }

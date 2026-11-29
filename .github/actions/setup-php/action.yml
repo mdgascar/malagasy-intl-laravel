@@ -1,4 +1,4 @@
-name: Set up mdg-utils-laravel PHP
+name: Set up malagasy-intl-laravel PHP
 description: Install PHP with Xdebug and resolve dependencies for that PHP and Laravel version.
 inputs:
   php-version:

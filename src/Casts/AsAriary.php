@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Casts;
+namespace Mdgascar\MalagasyIntl\Laravel\Casts;
 
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\ErrorCode;
-use Mdgascar\MdgUtils\Laravel\AriaryOptions;
-use Mdgascar\MdgUtils\MdgUtilsException;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
 
 /**
  * Stores an amount as its exact decimal digits (an integer or decimal column) and reads it back
@@ -26,15 +26,15 @@ final readonly class AsAriary implements CastsAttributes
     /** An integer or decimal column, as the database driver returns it. */
     private const string COLUMN_DIGITS = '/^[0-9]+(?:\.[0-9]+)?$/D';
 
-    private AriaryOptions $options;
+    private AriaryFormatSettings $settings;
 
     /**
-     * @param AriaryOptions|null $options how to read assigned text; the app's config when
+     * @param AriaryFormatSettings|null $settings how to read assigned text; the app's config when
      *                                    omitted, since Eloquent builds casts with `new`
      */
-    public function __construct(?AriaryOptions $options = null)
+    public function __construct(?AriaryFormatSettings $settings = null)
     {
-        $this->options = $options ?? Container::getInstance()->make(AriaryOptions::class);
+        $this->settings = $settings ?? Container::getInstance()->make(AriaryFormatSettings::class);
     }
 
     /**
@@ -47,7 +47,7 @@ final readonly class AsAriary implements CastsAttributes
             \is_int($value) => Ariary::fromInt($value),
             \is_float($value) => Ariary::fromFloat($value),
             \is_string($value) && preg_match(self::COLUMN_DIGITS, $value) === 1 => Ariary::fromText($value),
-            default => throw new MdgUtilsException(
+            default => throw new MalagasyIntlException(
                 ErrorCode::InvalidType,
                 \sprintf('Column "%s" must hold a number, got %s.', $key, var_export($value, true)),
             ),
@@ -59,6 +59,6 @@ final readonly class AsAriary implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes): ?string
     {
-        return $value === null ? null : $this->options->read($value)->digits;
+        return $value === null ? null : $this->settings->parse($value)->digits;
     }
 }

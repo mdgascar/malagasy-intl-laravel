@@ -12,7 +12,7 @@ casts:
       - any-glob-to-any-file: ["src/Casts/**", "tests/Casts/**"]
 blade:
   - changed-files:
-      - any-glob-to-any-file: ["src/Formatter.php", "tests/BladeTest.php"]
+      - any-glob-to-any-file: ["src/BladeDirectives.php", "tests/BladeTest.php"]
 config:
   - changed-files:
-      - any-glob-to-any-file: ["config/**", "src/AriaryOptions.php"]
+      - any-glob-to-any-file: ["config/**", "src/AriaryFormatSettings.php"]

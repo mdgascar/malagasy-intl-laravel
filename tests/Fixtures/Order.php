@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Tests\Fixtures;
+namespace Mdgascar\MalagasyIntl\Laravel\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Mdgascar\MdgUtils\Laravel\Casts\AsAriary;
-use Mdgascar\MdgUtils\Laravel\Casts\AsPhoneNumber;
+use Mdgascar\MalagasyIntl\Laravel\Casts\AsAriary;
+use Mdgascar\MalagasyIntl\Laravel\Casts\AsPhoneNumber;
 
 /**
- * @property \Mdgascar\MdgUtils\Ariary\Ariary|null $total
- * @property \Mdgascar\MdgUtils\Phone\PhoneNumber|null $phone
+ * @property \Mdgascar\MalagasyIntl\Ariary\Ariary|null $total
+ * @property \Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber|null $phone
  */
 final class Order extends Model
 {

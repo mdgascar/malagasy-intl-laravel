@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Tests\Casts;
+namespace Mdgascar\MalagasyIntl\Laravel\Tests\Casts;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtils\ErrorCode;
-use Mdgascar\MdgUtils\Laravel\AriaryOptions;
-use Mdgascar\MdgUtils\Laravel\Casts\AsAriary;
-use Mdgascar\MdgUtils\Laravel\Tests\Fixtures\Order;
-use Mdgascar\MdgUtils\Laravel\Tests\TestCase;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtils\Phone\Operator;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Laravel\Casts\AsAriary;
+use Mdgascar\MalagasyIntl\Laravel\Tests\Fixtures\Order;
+use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntl\PhoneNumber\Operator;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class CastsTest extends TestCase
@@ -49,7 +49,7 @@ final class CastsTest extends TestCase
 
     public function testAnInvalidPhoneNumberThrowsBeforeReachingTheDatabase(): void
     {
-        $this->expectException(MdgUtilsException::class);
+        $this->expectException(MalagasyIntlException::class);
 
         new Order(['phone' => '031 12 345 67']);
     }
@@ -116,14 +116,14 @@ final class CastsTest extends TestCase
 
     public function testAnInvalidAmountThrowsBeforeReachingTheDatabase(): void
     {
-        $this->expectException(MdgUtilsException::class);
+        $this->expectException(MalagasyIntlException::class);
 
         new Order(['total' => -1]);
     }
 
     public function testACastCanBeGivenItsOwnOptions(): void
     {
-        $cast = new AsAriary(new AriaryOptions(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
+        $cast = new AsAriary(new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
 
         self::assertSame(self::DECIMAL_DIGITS, $cast->set(new Order(), 'total', '1,500.2', []));
     }
@@ -132,8 +132,8 @@ final class CastsTest extends TestCase
     {
         try {
             $action();
-            self::fail('Expected MdgUtilsException');
-        } catch (MdgUtilsException $exception) {
+            self::fail('Expected MalagasyIntlException');
+        } catch (MalagasyIntlException $exception) {
             self::assertSame(ErrorCode::InvalidType, $exception->errorCode);
         }
     }

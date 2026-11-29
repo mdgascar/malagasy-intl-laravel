@@ -1,4 +1,4 @@
-# Contributing to mdg-utils-laravel
+# Contributing to malagasy-intl-laravel
 
 The [organisation guide](https://github.com/mdgascar/.github/blob/main/CONTRIBUTING.md)
 and [Code of Conduct](https://github.com/mdgascar/.github/blob/main/CODE_OF_CONDUCT.md)
@@ -6,16 +6,16 @@ apply too.
 
 ## Where a change belongs
 
-This package only connects [mdgascar/mdg-utils](https://github.com/mdgascar/mdg-utils-php)
+This package only connects [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php)
 to Laravel. A wrong word, phone prefix, amount or date is a core issue: report it in
-[mdg-utils-spec](https://github.com/mdgascar/mdg-utils-spec) first. Changes here are about
+[malagasy-intl-spec](https://github.com/mdgascar/malagasy-intl-spec) first. Changes here are about
 the Laravel side: rules, casts, Blade, config and translations.
 
 ## Set up
 
 ```sh
-git clone https://github.com/mdgascar/mdg-utils-laravel.git
-cd mdg-utils-laravel
+git clone https://github.com/mdgascar/malagasy-intl-laravel.git
+cd malagasy-intl-laravel
 just setup
 ```
 
