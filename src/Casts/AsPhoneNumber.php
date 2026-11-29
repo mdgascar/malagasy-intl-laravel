@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Casts;
+namespace Mdgascar\MalagasyIntl\Laravel\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
-use Mdgascar\MdgUtils\ErrorCode;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 
 /**
  * Stores a phone number as E.164 text (`+261341234567`) and reads it back as a `PhoneNumber`.
@@ -42,7 +42,7 @@ final class AsPhoneNumber implements CastsAttributes
         return match (true) {
             $value instanceof PhoneNumber => $value,
             \is_string($value) => PhoneNumber::parse($value),
-            default => throw new MdgUtilsException(
+            default => throw new MalagasyIntlException(
                 ErrorCode::InvalidType,
                 \sprintf('A phone number must be a PhoneNumber or a string, got %s.', get_debug_type($value)),
             ),

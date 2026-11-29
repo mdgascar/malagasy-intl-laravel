@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Tests\Rules;
+namespace Mdgascar\MalagasyIntl\Laravel\Tests\Rules;
 
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Validator;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtils\Laravel\AriaryOptions;
-use Mdgascar\MdgUtils\Laravel\Rules\AriaryAmount;
-use Mdgascar\MdgUtils\Laravel\Rules\MalagasyPhone;
-use Mdgascar\MdgUtils\Laravel\Tests\TestCase;
-use Mdgascar\MdgUtils\Phone\PhoneLineType;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
+use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
+use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ValidationTest extends TestCase
@@ -117,7 +117,7 @@ final class ValidationTest extends TestCase
 
     public function testARuleObjectCanBeGivenItsOwnOptions(): void
     {
-        $rule = new AriaryAmount(new AriaryOptions(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
+        $rule = new AriaryAmount(new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
 
         self::assertTrue($rule->passes('1,500.50'));
         self::assertFalse($rule->passes(self::VALID_AMOUNT));

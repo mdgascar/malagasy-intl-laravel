@@ -1,8 +1,30 @@
 # Changelog
 
-`mdgascar/mdg-utils-laravel` follows Semantic Versioning with its own version number.
+`mdgascar/malagasy-intl-laravel` (formerly `mdgascar/mdg-utils-laravel`) follows Semantic Versioning with its own version number.
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
+
+## 0.6.0
+
+Requires `mdgascar/malagasy-intl` ^0.13 (spec 0.12.0). **Breaking: renamed** so each name says
+what it does. Blade directives, rules and casts keep their names and behaviour.
+
+| Before                                  | Now                                          |
+| --------------------------------------- | -------------------------------------------- |
+| Composer `mdgascar/mdg-utils-laravel`   | `mdgascar/malagasy-intl-laravel`             |
+| namespace `Mdgascar\MdgUtils\Laravel`   | `Mdgascar\MalagasyIntl\Laravel`              |
+| `MdgUtilsServiceProvider`               | `MalagasyIntlServiceProvider`                |
+| config file `config/mdg-utils.php`      | `config/malagasy-intl.php`                   |
+| `config('mdg-utils.ariary.…')`          | `config('malagasy-intl.ariary.…')`           |
+| env `MDG_UTILS_ARIARY_*`                | `MALAGASY_INTL_ARIARY_*`                     |
+| publish tag `mdg-utils`                 | `malagasy-intl`                              |
+| translation namespace `mdg-utils::`     | `malagasy-intl::`                            |
+| `AriaryOptions` (`read`, `tryRead`)     | `AriaryFormatSettings` (`parse`, `tryParse`) |
+| `new AriaryAmount(options: …)`, `new AsAriary(options: …)` | `settings: …`             |
+
+To upgrade: `composer remove mdgascar/mdg-utils-laravel && composer require
+mdgascar/malagasy-intl-laravel`, rename a published `config/mdg-utils.php` to
+`config/malagasy-intl.php`, and rename the `MDG_UTILS_` variables in `.env`.
 
 ## 0.5.0
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Tests;
+namespace Mdgascar\MalagasyIntl\Laravel\Tests;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\ViewException;
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class BladeTest extends TestCase
@@ -36,7 +36,7 @@ final class BladeTest extends TestCase
         yield 'ariary from an Ariary' => ['@ariary($v)', ['v' => Ariary::fromFloat(self::DECIMAL_AMOUNT)], self::nbsp('Ar 1 500,5')];
         yield 'phone from text' => ['@mgPhone($v)', ['v' => self::E164], '034 12 345 67'];
         yield 'phone with a format' => [
-            '@mgPhone($v, \Mdgascar\MdgUtils\Phone\PhoneNumberFormat::International)',
+            '@mgPhone($v, \Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat::International)',
             ['v' => PhoneNumber::parse(self::E164)],
             '+261 34 12 345 67',
         ];
@@ -44,12 +44,12 @@ final class BladeTest extends TestCase
         yield 'words from a float' => ['@mgSpell($v)', ['v' => self::WORDS_DECIMAL], 'aotra faingo dimy'];
         yield 'spell exact decimal text' => ['@mgSpell($v)', ['v' => self::EXACT_TEXT], 'roa tapitrisa lavitrisa faingo sivy'];
         yield 'words in the traditional system' => [
-            '@mgSpell($v, \Mdgascar\MdgUtils\Words\NumberSystem::Traditional)',
+            '@mgSpell($v, \Mdgascar\MalagasyIntl\NumberWords\NumberSystem::Traditional)',
             ['v' => self::TRADITIONAL_NUMBER],
             'telo safatsiroa',
         ];
         yield 'date and time from text' => ['@mgDateTime($v)', ['v' => '2026-11-23T14:30'], '23 Novambra 2026 amin&#039;ny roa sy sasany tolakandro'];
-        yield 'date and time from a DateTime' => ['@mgDateTime($v, \\Mdgascar\\MdgUtils\\Date\\DateStyle::Full)', ['v' => new \DateTimeImmutable('2026-11-23 07:15')], 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
+        yield 'date and time from a DateTime' => ['@mgDateTime($v, \\Mdgascar\\MalagasyIntl\\DateTime\\DateStyle::Full)', ['v' => new \DateTimeImmutable('2026-11-23 07:15')], 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
         yield 'time from text' => ['@mgTime($v)', ['v' => '14:30'], 'amin&#039;ny roa sy sasany tolakandro'];
         yield 'time from a DateTime' => ['@mgTime($v)', ['v' => new \DateTimeImmutable('2026-11-27 07:15')], 'amin&#039;ny fito sy fahefany maraina'];
         yield 'ordinal' => ['@mgOrdinal($v)', ['v' => self::ORDINAL_NUMBER], 'fahatelo'];
@@ -60,7 +60,7 @@ final class BladeTest extends TestCase
             '23 Novambra 2026',
         ];
         yield 'date from text with a style' => [
-            '@mgDate($v, \Mdgascar\MdgUtils\Date\DateStyle::Numeric)',
+            '@mgDate($v, \Mdgascar\MalagasyIntl\DateTime\DateStyle::Numeric)',
             ['v' => '2026-11-23'],
             '23/11/2026',
         ];
@@ -100,7 +100,7 @@ final class BladeTest extends TestCase
             self::fail('Expected an exception');
         } catch (\Exception $exception) {
             self::assertInstanceOf(ViewException::class, $exception);
-            self::assertInstanceOf(MdgUtilsException::class, $exception->getPrevious());
+            self::assertInstanceOf(MalagasyIntlException::class, $exception->getPrevious());
         }
     }
 

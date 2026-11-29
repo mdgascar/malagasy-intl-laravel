@@ -1,4 +1,4 @@
-# mdg-utils-laravel: every command in one place. Run `just` to list them.
+# malagasy-intl-laravel: every command in one place. Run `just` to list them.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # List commands
