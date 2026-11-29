@@ -21,11 +21,11 @@ final class ValidationTest extends TestCase
 {
     private const string FIELD = 'field';
     private const string VALID_PHONE = '034 12 345 67';
-    // 031 is not assigned to any operator.
+    /** 031 is not assigned to any operator. */
     private const string UNKNOWN_OPERATOR_PHONE = '031 12 345 67';
     private const string VALID_AMOUNT = 'Ar 1 500,50';
     private const int JSON_AMOUNT = 1500;
-    // A dot is not a decimal point by default.
+    /** A dot is not a decimal point by default. */
     private const string DOT_DECIMAL_TEXT = '1.5';
     private const string PHONE_MESSAGE_EN = 'The field field must be a valid Malagasy phone number.';
     private const string MOBILE_MESSAGE_EN = 'The field field must be a valid Malagasy mobile number.';

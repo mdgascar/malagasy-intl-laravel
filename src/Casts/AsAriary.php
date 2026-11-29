@@ -23,7 +23,7 @@ use Mdgascar\MdgUtils\MdgUtilsException;
  */
 final readonly class AsAriary implements CastsAttributes
 {
-    // An integer or decimal column, as the database driver returns it.
+    /** An integer or decimal column, as the database driver returns it. */
     private const string COLUMN_DIGITS = '/^[0-9]+(?:\.[0-9]+)?$/D';
 
     private AriaryOptions $options;
@@ -46,7 +46,6 @@ final readonly class AsAriary implements CastsAttributes
             $value === null => null,
             \is_int($value) => Ariary::fromInt($value),
             \is_float($value) => Ariary::fromFloat($value),
-            // Database drivers return integer and decimal columns as text such as "1500.20".
             \is_string($value) && preg_match(self::COLUMN_DIGITS, $value) === 1 => Ariary::fromText($value),
             default => throw new MdgUtilsException(
                 ErrorCode::InvalidType,

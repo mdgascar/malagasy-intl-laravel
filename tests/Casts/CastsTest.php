@@ -24,11 +24,11 @@ final class CastsTest extends TestCase
     private const int AMOUNT = 1500;
     private const float DECIMAL_AMOUNT = 1500.2;
     private const int PHONE_AS_INT = 341234567;
-    // How database drivers return integer and decimal columns.
+    /** How database drivers return integer and decimal columns. */
     private const string INTEGER_COLUMN_TEXT = '1500';
     private const string DECIMAL_COLUMN_TEXT = '1500.20';
     private const string DECIMAL_DIGITS = '1500.2';
-    // More digits than a float holds: a decimal column keeps them, and so does the cast.
+    /** More digits than a float holds: a decimal column keeps them, and so does the cast. */
     private const string EXACT_COLUMN_TEXT = '2000000000000000.9';
 
     public function testAPhoneNumberIsStoredAsE164AndReadAsAPhoneNumber(): void

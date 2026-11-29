@@ -17,6 +17,11 @@ composer require mdgascar/mdg-utils-laravel
 
 Laravel discovers the service provider on its own.
 
+## Requirements
+
+PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:
+[Supported versions](https://mdgascar.github.io/mdg-utils-docs/docs/supported-versions/).
+
 ## Validation
 
 ```php
@@ -80,6 +85,8 @@ Assigning parses the value, so an invalid phone number or amount throws
 @mgPhone($order->phone)    {{-- 034 12 345 67 --}}
 @mgSpell(2026)             {{-- enina amby roapolo sy roa arivo --}}
 @mgOrdinal(3)              {{-- fahatelo --}}
+@mgTime('14:30')           {{-- amin'ny roa sy sasany tolakandro --}}
+@mgDateTime($order->created_at) {{-- 23 Novambra 2026 amin'ny roa sy sasany tolakandro --}}
 @mgDate($order->created_at) {{-- 27 Novambra 2026 --}}
 
 @mgPhone($order->phone, \Mdgascar\MdgUtils\Phone\PhoneNumberFormat::International)
@@ -100,6 +107,7 @@ Only Ariary amounts have options. Publish the config with
 | --- | --- | --- | --- |
 | `ariary.grouping` | `MDG_UTILS_ARIARY_GROUPING` | `space`, `dot`, `comma` | `space` |
 | `ariary.symbol_position` | `MDG_UTILS_ARIARY_SYMBOL_POSITION` | `before`, `after` | `before` |
+| `ariary.currency_display` | `MDG_UTILS_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`) | `symbol` |
 | `ariary.decimal` | `MDG_UTILS_ARIARY_DECIMAL` | `comma`, `dot` | `comma` |
 
 `@ariary` writes with these options. `mg_ariary` and `AsAriary` read every Malagasy

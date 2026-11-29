@@ -19,9 +19,9 @@ final class BladeTest extends TestCase
     private const int WORDS_NUMBER = 21;
     private const int ORDINAL_NUMBER = 3;
     private const float WORDS_DECIMAL = 0.5;
-    // 30 000 000: 'telopolo tapitrisa' in the standard system.
+    /** 30 000 000: 'telopolo tapitrisa' in the standard system. */
     private const int TRADITIONAL_NUMBER = 30_000_000;
-    // A float this large has lost its decimals; text keeps them (core spec words rule 13).
+    /** A float this large has lost its decimals; text keeps them (core spec words rule 13). */
     private const string EXACT_TEXT = '2000000000000000.9';
     private const int YEAR = 2026;
     private const int MONTH = 11;
@@ -48,6 +48,10 @@ final class BladeTest extends TestCase
             ['v' => self::TRADITIONAL_NUMBER],
             'telo safatsiroa',
         ];
+        yield 'date and time from text' => ['@mgDateTime($v)', ['v' => '2026-11-23T14:30'], '23 Novambra 2026 amin&#039;ny roa sy sasany tolakandro'];
+        yield 'date and time from a DateTime' => ['@mgDateTime($v, \\Mdgascar\\MdgUtils\\Date\\DateStyle::Full)', ['v' => new \DateTimeImmutable('2026-11-23 07:15')], 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
+        yield 'time from text' => ['@mgTime($v)', ['v' => '14:30'], 'amin&#039;ny roa sy sasany tolakandro'];
+        yield 'time from a DateTime' => ['@mgTime($v)', ['v' => new \DateTimeImmutable('2026-11-27 07:15')], 'amin&#039;ny fito sy fahefany maraina'];
         yield 'ordinal' => ['@mgOrdinal($v)', ['v' => self::ORDINAL_NUMBER], 'fahatelo'];
         yield 'ordinal of one' => ['@mgOrdinal($v)', ['v' => 1], 'voalohany'];
         yield 'date from a DateTime' => [
@@ -60,7 +64,7 @@ final class BladeTest extends TestCase
             ['v' => '2026-11-23'],
             '23/11/2026',
         ];
-        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)'] as $template) {
+        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)', '@mgTime($v)', '@mgDateTime($v)'] as $template) {
             yield "{$template} prints nothing for null" => [$template, ['v' => null], ''];
         }
     }

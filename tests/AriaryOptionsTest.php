@@ -34,9 +34,10 @@ final class AriaryOptionsTest extends TestCase
             AriaryOptions::GROUPING => 'comma',
             AriaryOptions::SYMBOL_POSITION => 'after',
             AriaryOptions::DECIMAL => 'dot',
+            AriaryOptions::CURRENCY_DISPLAY => 'code',
         ]);
 
-        self::assertSame(self::nbsp('1,500.5 Ar'), $options->format(Ariary::fromFloat(self::DECIMAL_AMOUNT)));
+        self::assertSame(self::nbsp('1,500.5 MGA'), $options->format(Ariary::fromFloat(self::DECIMAL_AMOUNT)));
     }
 
     public function testAnUnknownValueNamesTheKeyAndTheChoices(): void
