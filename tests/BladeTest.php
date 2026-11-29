@@ -19,9 +19,9 @@ final class BladeTest extends TestCase
     private const int WORDS_NUMBER = 21;
     private const int ORDINAL_NUMBER = 3;
     private const float WORDS_DECIMAL = 0.5;
-    // 30 000 000: 'telopolo tapitrisa' in the standard system.
+    /** 30 000 000: 'telopolo tapitrisa' in the standard system. */
     private const int TRADITIONAL_NUMBER = 30_000_000;
-    // A float this large has lost its decimals; text keeps them (core spec words rule 13).
+    /** A float this large has lost its decimals; text keeps them (core spec words rule 13). */
     private const string EXACT_TEXT = '2000000000000000.9';
     private const int YEAR = 2026;
     private const int MONTH = 11;

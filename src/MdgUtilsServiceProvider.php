@@ -67,7 +67,6 @@ final class MdgUtilsServiceProvider extends ServiceProvider
     {
         $rules = [
             MalagasyPhone::NAME => static fn(array $parameters): MalagasyPhone => MalagasyPhone::fromParameters($parameters),
-            // Built per validation, so it reads the options the app has at that moment.
             AriaryAmount::NAME => fn(): AriaryAmount => new AriaryAmount($this->app->make(AriaryOptions::class)),
         ];
         foreach ($rules as $name => $rule) {
