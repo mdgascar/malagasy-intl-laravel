@@ -17,6 +17,11 @@ composer require mdgascar/mdg-utils-laravel
 
 Laravel discovers the service provider on its own.
 
+## Requirements
+
+PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:
+[Supported versions](https://mdgascar.github.io/mdg-utils-docs/docs/supported-versions/).
+
 ## Validation
 
 ```php
