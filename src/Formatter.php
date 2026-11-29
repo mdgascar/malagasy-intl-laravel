@@ -7,6 +7,7 @@ namespace Mdgascar\MdgUtils\Laravel;
 use Mdgascar\MdgUtils\Ariary\Ariary;
 use Mdgascar\MdgUtils\Date\DateStyle;
 use Mdgascar\MdgUtils\Date\MalagasyDate;
+use Mdgascar\MdgUtils\Date\MalagasyDateTime;
 use Mdgascar\MdgUtils\Date\MalagasyTime;
 use Mdgascar\MdgUtils\Phone\PhoneNumber;
 use Mdgascar\MdgUtils\Phone\PhoneNumberFormat;
@@ -89,6 +90,19 @@ final readonly class Formatter
             $time === null => self::NOTHING,
             $time instanceof \DateTimeInterface => MalagasyTime::fromDateTime($time)->spell(),
             default => MalagasyTime::fromString($time)->spell(),
+        };
+    }
+
+    /**
+     * `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa sy sasany tolakandro`;
+     * pass a `DateStyle` for another date style. Text must be such as `2026-11-23T14:30`.
+     */
+    public function dateTime(\DateTimeInterface|string|null $dateTime, DateStyle $style = DateStyle::DEFAULT): string
+    {
+        return match (true) {
+            $dateTime === null => self::NOTHING,
+            $dateTime instanceof \DateTimeInterface => MalagasyDateTime::fromDateTime($dateTime)->spell($style),
+            default => MalagasyDateTime::fromString($dateTime)->spell($style),
         };
     }
 }

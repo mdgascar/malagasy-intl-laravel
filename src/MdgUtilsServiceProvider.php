@@ -35,6 +35,7 @@ final class MdgUtilsServiceProvider extends ServiceProvider
         'mgOrdinal' => 'ordinal',
         'mgDate' => 'date',
         'mgTime' => 'time',
+        'mgDateTime' => 'dateTime',
     ];
 
     public function register(): void

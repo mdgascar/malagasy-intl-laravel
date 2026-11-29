@@ -48,6 +48,8 @@ final class BladeTest extends TestCase
             ['v' => self::TRADITIONAL_NUMBER],
             'telo safatsiroa',
         ];
+        yield 'date and time from text' => ['@mgDateTime($v)', ['v' => '2026-11-23T14:30'], '23 Novambra 2026 amin&#039;ny roa sy sasany tolakandro'];
+        yield 'date and time from a DateTime' => ['@mgDateTime($v, \\Mdgascar\\MdgUtils\\Date\\DateStyle::Full)', ['v' => new \DateTimeImmutable('2026-11-23 07:15')], 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
         yield 'time from text' => ['@mgTime($v)', ['v' => '14:30'], 'amin&#039;ny roa sy sasany tolakandro'];
         yield 'time from a DateTime' => ['@mgTime($v)', ['v' => new \DateTimeImmutable('2026-11-27 07:15')], 'amin&#039;ny fito sy fahefany maraina'];
         yield 'ordinal' => ['@mgOrdinal($v)', ['v' => self::ORDINAL_NUMBER], 'fahatelo'];
@@ -62,7 +64,7 @@ final class BladeTest extends TestCase
             ['v' => '2026-11-23'],
             '23/11/2026',
         ];
-        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)', '@mgTime($v)'] as $template) {
+        foreach (['@ariary($v)', '@mgPhone($v)', '@mgSpell($v)', '@mgOrdinal($v)', '@mgDate($v)', '@mgTime($v)', '@mgDateTime($v)'] as $template) {
             yield "{$template} prints nothing for null" => [$template, ['v' => null], ''];
         }
     }

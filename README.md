@@ -86,6 +86,7 @@ Assigning parses the value, so an invalid phone number or amount throws
 @mgSpell(2026)             {{-- enina amby roapolo sy roa arivo --}}
 @mgOrdinal(3)              {{-- fahatelo --}}
 @mgTime('14:30')           {{-- amin'ny roa sy sasany tolakandro --}}
+@mgDateTime($order->created_at) {{-- 23 Novambra 2026 amin'ny roa sy sasany tolakandro --}}
 @mgDate($order->created_at) {{-- 27 Novambra 2026 --}}
 
 @mgPhone($order->phone, \Mdgascar\MdgUtils\Phone\PhoneNumberFormat::International)

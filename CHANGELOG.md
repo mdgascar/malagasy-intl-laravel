@@ -6,7 +6,9 @@ GitHub release; Packagist picks up the tag.
 
 ## 0.5.0
 
-Requires `mdgascar/mdg-utils` ^0.11 (spec 0.10.0).
+Requires `mdgascar/mdg-utils` ^0.12 (spec 0.11.0).
+
+- `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa sy sasany tolakandro`.
 
 - `@mgTime($order->created_at)` prints `amin'ny roa sy sasany tolakandro`.
 - Config `mdg-utils.ariary.currency_display` (`MDG_UTILS_ARIARY_CURRENCY_DISPLAY`): `symbol`
