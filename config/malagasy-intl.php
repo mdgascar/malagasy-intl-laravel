@@ -8,7 +8,8 @@ declare(strict_types=1);
  * ariary: how @ariary, AriaryAmount and AsAriary write and read amounts.
  *
  * - grouping: thousands separator. "space" (Ar 1 500, the Malagasy default), "dot"
- *   (Ar 1.500) or "comma" (Ar 1,500, English style; amounts are then read in that style only).
+ *   (Ar 1.500), "comma" (Ar 1,500, English style; amounts are then read in that style only) or
+ *   "none" (Ar 1500; amounts are then read with no thousand separator at all).
  * - symbol_position: "before" (Ar 1 500) or "after" (1 500 Ar).
  * - decimal: decimal separator. "comma" (Ar 1 500,50, the Malagasy default) or "dot". It must
  *   differ from the grouping.

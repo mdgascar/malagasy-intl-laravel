@@ -43,7 +43,7 @@ final class AriaryFormatSettingsTest extends TestCase
     public function testAnUnknownValueNamesTheKeyAndTheChoices(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('malagasy-intl.ariary.grouping must be one of "space", "dot", "comma", got \'tab\'.');
+        $this->expectExceptionMessage('malagasy-intl.ariary.grouping must be one of "space", "dot", "comma", "none", got \'tab\'.');
 
         AriaryFormatSettings::fromConfig([AriaryFormatSettings::GROUPING => 'tab']);
     }
@@ -94,6 +94,14 @@ final class AriaryFormatSettingsTest extends TestCase
         $options = AriaryFormatSettings::fromConfig([AriaryFormatSettings::GROUPING => 'comma', AriaryFormatSettings::DECIMAL => 'dot']);
 
         self::assertSame(self::DECIMAL_AMOUNT, $options->parse('1,500.5')->amount());
+        self::assertNull($options->tryParse('1 500'));
+    }
+
+    public function testNoGroupingConfigReadsOnlyPlainNumbers(): void
+    {
+        $options = AriaryFormatSettings::fromConfig([AriaryFormatSettings::GROUPING => 'none']);
+
+        self::assertSame(self::DECIMAL_AMOUNT, $options->parse('1500,5')->amount());
         self::assertNull($options->tryParse('1 500'));
     }
 

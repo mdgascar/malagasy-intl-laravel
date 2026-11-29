@@ -105,14 +105,15 @@ Only Ariary amounts have options. Publish the config with
 
 | Key | Env | Values | Default |
 | --- | --- | --- | --- |
-| `ariary.grouping` | `MALAGASY_INTL_ARIARY_GROUPING` | `space`, `dot`, `comma` | `space` |
+| `ariary.grouping` | `MALAGASY_INTL_ARIARY_GROUPING` | `space`, `dot`, `comma`, `none` | `space` |
 | `ariary.symbol_position` | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION` | `before`, `after` | `before` |
 | `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`) | `symbol` |
 | `ariary.decimal` | `MALAGASY_INTL_ARIARY_DECIMAL` | `comma`, `dot` | `comma` |
 
 `@ariary` writes with these options. `mg_ariary` and `AsAriary` read every Malagasy
 separator (space or dot) with the configured decimal separator. With `grouping` set to
-`comma` they read English-style text such as `1,500.50` instead. An unknown value, or the
+`comma` they read English-style text such as `1,500.50` instead; with `none` they read only
+plain numbers such as `1500,50`. An unknown value, or the
 same character for grouping and decimal, throws `InvalidArgumentException` naming the key.
 
 ## Versioning
