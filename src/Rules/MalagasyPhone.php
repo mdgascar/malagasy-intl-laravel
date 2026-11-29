@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Rules;
+namespace Mdgascar\MalagasyIntl\Laravel\Rules;
 
 use Illuminate\Contracts\Validation\ValidationRule;
-use Mdgascar\MdgUtils\Laravel\Translation;
-use Mdgascar\MdgUtils\Phone\PhoneLineType;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\Laravel\ValidationMessages;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 
 /**
  * Passes for a Malagasy phone number written in any common way (`034 12 345 67`,
@@ -54,7 +54,7 @@ final readonly class MalagasyPhone implements ValidationRule
     {
         if (!$this->passes($value)) {
             $parameters = $this->type === null ? [] : [$this->type->value];
-            $fail(Translation::validationKey(Translation::messageName(self::NAME, $parameters)))->translate();
+            $fail(ValidationMessages::validationKey(ValidationMessages::messageName(self::NAME, $parameters)))->translate();
         }
     }
 }

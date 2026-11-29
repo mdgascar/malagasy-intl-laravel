@@ -1,5 +1,5 @@
 {
-    "name": "mdgascar/mdg-utils-laravel",
+    "name": "mdgascar/malagasy-intl-laravel",
     "description": "Laravel validation rules, Eloquent casts and Blade directives for Malagasy phone numbers, Ariary amounts, number words and dates.",
     "type": "library",
     "license": "MIT",
@@ -13,12 +13,12 @@
         "eloquent",
         "blade"
     ],
-    "homepage": "https://github.com/mdgascar/mdg-utils-laravel",
+    "homepage": "https://github.com/mdgascar/malagasy-intl-laravel",
     "support": {
-        "issues": "https://github.com/mdgascar/mdg-utils-laravel/issues",
-        "source": "https://github.com/mdgascar/mdg-utils-laravel",
-        "security": "https://github.com/mdgascar/mdg-utils-laravel/security/policy",
-        "docs": "https://mdgascar.github.io/mdg-utils-docs/"
+        "issues": "https://github.com/mdgascar/malagasy-intl-laravel/issues",
+        "source": "https://github.com/mdgascar/malagasy-intl-laravel",
+        "security": "https://github.com/mdgascar/malagasy-intl-laravel/security/policy",
+        "docs": "https://mdgascar.github.io/malagasy-intl-docs/"
     },
     "require": {
         "php": ">=8.3",
@@ -28,7 +28,7 @@
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/validation": "^12.0 || ^13.0",
         "illuminate/view": "^12.0 || ^13.0",
-        "mdgascar/mdg-utils": "^0.12"
+        "mdgascar/malagasy-intl": "^0.13"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
@@ -40,18 +40,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Mdgascar\\MdgUtils\\Laravel\\": "src/"
+            "Mdgascar\\MalagasyIntl\\Laravel\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Mdgascar\\MdgUtils\\Laravel\\Tests\\": "tests/"
+            "Mdgascar\\MalagasyIntl\\Laravel\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Mdgascar\\MdgUtils\\Laravel\\MdgUtilsServiceProvider"
+                "Mdgascar\\MalagasyIntl\\Laravel\\MalagasyIntlServiceProvider"
             ]
         }
     },

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel\Tests;
+namespace Mdgascar\MalagasyIntl\Laravel\Tests;
 
-use Mdgascar\MdgUtils\Laravel\AriaryOptions;
-use Mdgascar\MdgUtils\Laravel\Formatter;
-use Mdgascar\MdgUtils\Laravel\MdgUtilsServiceProvider;
+use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Laravel\BladeDirectives;
+use Mdgascar\MalagasyIntl\Laravel\MalagasyIntlServiceProvider;
 use Orchestra\Testbench\TestCase as Testbench;
 
 abstract class TestCase extends Testbench
@@ -18,16 +18,16 @@ abstract class TestCase extends Testbench
      */
     protected function getPackageProviders($app): array
     {
-        return [MdgUtilsServiceProvider::class];
+        return [MalagasyIntlServiceProvider::class];
     }
 
     /**
-     * Sets one `mdg-utils.ariary` option before the package reads it.
+     * Sets one `malagasy-intl.ariary` option before the package reads it.
      */
     protected function useAriaryOption(string $key, string $value): void
     {
-        $this->app?->forgetInstance(AriaryOptions::class);
-        $this->app?->forgetInstance(Formatter::class);
-        config()->set(MdgUtilsServiceProvider::NAME . '.ariary.' . $key, $value);
+        $this->app?->forgetInstance(AriaryFormatSettings::class);
+        $this->app?->forgetInstance(BladeDirectives::class);
+        config()->set(MalagasyIntlServiceProvider::NAME . '.ariary.' . $key, $value);
     }
 }

@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel;
+namespace Mdgascar\MalagasyIntl\Laravel;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Date\DateStyle;
-use Mdgascar\MdgUtils\Date\MalagasyDate;
-use Mdgascar\MdgUtils\Date\MalagasyDateTime;
-use Mdgascar\MdgUtils\Date\MalagasyTime;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
-use Mdgascar\MdgUtils\Phone\PhoneNumberFormat;
-use Mdgascar\MdgUtils\Words\NumberSystem;
-use Mdgascar\MdgUtils\Words\NumberWords;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\DateTime\DateStyle;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyDate;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyDateTime;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyTime;
+use Mdgascar\MalagasyIntl\NumberWords\NumberSystem;
+use Mdgascar\MalagasyIntl\NumberWords\NumberWords;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat;
 
 /**
  * What the Blade directives print. Each method takes the typed value or the raw one an app
  * usually has at hand, and prints `''` for `null` so optional columns need no `@if`.
  *
- * Invalid input throws `MdgUtilsException`, like the core: a wrong value in a view is a bug
+ * Invalid input throws `MalagasyIntlException`, like the core: a wrong value in a view is a bug
  * to see, not text to hide.
  */
-final readonly class Formatter
+final readonly class BladeDirectives
 {
     private const string NOTHING = '';
 
     public function __construct(
-        private AriaryOptions $ariary,
+        private AriaryFormatSettings $ariary,
     ) {}
 
     /**
@@ -34,7 +34,7 @@ final readonly class Formatter
      */
     public function ariary(Ariary|int|float|null $amount): string
     {
-        return $amount === null ? self::NOTHING : $this->ariary->format($this->ariary->read($amount));
+        return $amount === null ? self::NOTHING : $this->ariary->format($this->ariary->parse($amount));
     }
 
     /**

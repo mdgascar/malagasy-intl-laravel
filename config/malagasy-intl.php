@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * mdg-utils configuration. Publish with: php artisan vendor:publish --tag=mdg-utils
+ * malagasy-intl configuration. Publish with: php artisan vendor:publish --tag=malagasy-intl
  *
  * ariary: how @ariary, AriaryAmount and AsAriary write and read amounts.
  *
@@ -16,9 +16,9 @@ declare(strict_types=1);
  */
 return [
     'ariary' => [
-        'grouping' => env('MDG_UTILS_ARIARY_GROUPING', 'space'),
-        'symbol_position' => env('MDG_UTILS_ARIARY_SYMBOL_POSITION', 'before'),
-        'decimal' => env('MDG_UTILS_ARIARY_DECIMAL', 'comma'),
-        'currency_display' => env('MDG_UTILS_ARIARY_CURRENCY_DISPLAY', 'symbol'),
+        'grouping' => env('MALAGASY_INTL_ARIARY_GROUPING', 'space'),
+        'symbol_position' => env('MALAGASY_INTL_ARIARY_SYMBOL_POSITION', 'before'),
+        'decimal' => env('MALAGASY_INTL_ARIARY_DECIMAL', 'comma'),
+        'currency_display' => env('MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY', 'symbol'),
     ],
 ];

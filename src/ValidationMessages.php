@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtils\Laravel;
+namespace Mdgascar\MalagasyIntl\Laravel;
 
 /**
- * Where the package's messages live: the `mdg-utils` translation namespace (lang/ in this
- * package, or lang/vendor/mdg-utils in the app).
+ * Where the package's messages live: the `malagasy-intl` translation namespace (lang/ in this
+ * package, or lang/vendor/malagasy-intl in the app).
  */
-final class Translation
+final class ValidationMessages
 {
-    public const string NAMESPACE = 'mdg-utils';
+    public const string NAMESPACE = 'malagasy-intl';
 
     /**
      * The message of a rule with its parameters: `mg_phone:mobile` has its own,
@@ -26,7 +26,7 @@ final class Translation
     }
 
     /**
-     * The translation key of a validation rule's message, e.g. `mdg-utils::validation.mg_phone`.
+     * The translation key of a validation rule's message, e.g. `malagasy-intl::validation.mg_phone`.
      */
     public static function validationKey(string $rule): string
     {
