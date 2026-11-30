@@ -32,8 +32,8 @@ final class BladeTest extends TestCase
      */
     public static function directives(): iterable
     {
-        yield 'ariary from an int' => ['@ariary($v)', ['v' => self::AMOUNT], self::nbsp('Ar 1 500')];
-        yield 'ariary from an Ariary' => ['@ariary($v)', ['v' => Ariary::fromFloat(self::DECIMAL_AMOUNT)], self::nbsp('Ar 1 500,5')];
+        yield 'ariary from an int' => ['@ariary($v)', ['v' => self::AMOUNT], self::nbsp('1 500 Ar')];
+        yield 'ariary from an Ariary' => ['@ariary($v)', ['v' => Ariary::fromFloat(self::DECIMAL_AMOUNT)], self::nbsp('1 500,5 Ar')];
         yield 'phone from text' => ['@mgPhone($v)', ['v' => self::E164], '034 12 345 67'];
         yield 'phone with a format' => [
             '@mgPhone($v, \Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat::International)',

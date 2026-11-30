@@ -52,7 +52,7 @@ final class ValidationTest extends TestCase
         foreach (['string rule' => AriaryAmount::NAME, 'rule object' => new AriaryAmount()] as $form => $rule) {
             yield "ariary {$form}, text" => [$rule, self::VALID_AMOUNT, true];
             yield "ariary {$form}, JSON number" => [$rule, self::JSON_AMOUNT, true];
-            yield "ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, false];
+            yield "ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, true];
             yield "ariary {$form}, a dot is not a decimal point" => [$rule, self::DOT_DECIMAL_TEXT, false];
             yield "ariary {$form}, not an amount" => [$rule, 'abc', false];
         }

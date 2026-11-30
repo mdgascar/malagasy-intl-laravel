@@ -39,7 +39,7 @@ $request->validate([
 | --- | --- | --- |
 | `mg_phone` / `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line) | `031 12 345 67` (no operator), anything not text |
 | `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON | `-1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
 bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` than the app's config.
@@ -81,7 +81,7 @@ Assigning parses the value, so an invalid phone number or amount throws
 ## Blade
 
 ```blade
-@ariary($order->total)     {{-- Ar 1 500 --}}
+@ariary($order->total)     {{-- 1 500 Ar --}}
 @mgPhone($order->phone)    {{-- 034 12 345 67 --}}
 @mgSpell(2026)             {{-- enina amby roapolo sy roa arivo --}}
 @mgOrdinal(3)              {{-- fahatelo --}}
@@ -106,7 +106,7 @@ Only Ariary amounts have options. Publish the config with
 | Key | Env | Values | Default |
 | --- | --- | --- | --- |
 | `ariary.grouping` | `MALAGASY_INTL_ARIARY_GROUPING` | `space`, `dot`, `comma`, `none` | `space` |
-| `ariary.symbol_position` | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION` | `before`, `after` | `before` |
+| `ariary.symbol_position` | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION` | `after`, `before` | `after` |
 | `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`) | `symbol` |
 | `ariary.decimal` | `MALAGASY_INTL_ARIARY_DECIMAL` | `comma`, `dot` | `comma` |
 

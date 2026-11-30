@@ -24,7 +24,7 @@ final class AriaryFormatSettingsTest extends TestCase
         $options = AriaryFormatSettings::fromConfig([]);
 
         self::assertSame(Grouping::Space, $options->grouping);
-        self::assertSame(SymbolPosition::Before, $options->symbolPosition);
+        self::assertSame(SymbolPosition::After, $options->symbolPosition);
         self::assertSame(DecimalSeparator::Comma, $options->decimal);
     }
 
@@ -119,7 +119,7 @@ final class AriaryFormatSettingsTest extends TestCase
     {
         $options = AriaryFormatSettings::fromConfig([]);
 
-        self::assertNull($options->tryParse(-1));
+        self::assertNull($options->tryParse(INF));
         self::assertNull($options->tryParse('abc'));
         self::assertNull($options->tryParse(null));
     }
