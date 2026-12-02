@@ -81,7 +81,7 @@ final readonly class BladeDirectives
     }
 
     /**
-     * `@mgTime($order->created_at)` prints `amin'ny roa sy telopolo minitra tolakandro`. Text must be a
+     * `@mgTime($order->created_at)` prints `amin'ny roa ora sy telopolo minitra tolakandro`. Text must be a
      * time such as `14:30`.
      */
     public function time(\DateTimeInterface|string|null $time): string
@@ -94,7 +94,7 @@ final readonly class BladeDirectives
     }
 
     /**
-     * `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro`;
+     * `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro`;
      * pass a `DateStyle` for another date style. Text must be such as `2026-11-23T14:30`.
      */
     public function dateTime(\DateTimeInterface|string|null $dateTime, DateStyle $style = DateStyle::DEFAULT): string
