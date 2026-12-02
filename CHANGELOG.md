@@ -20,6 +20,8 @@ time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3)
 | `AriaryFormatSettings::fromConfig($section)`         | `AriaryFormatConfig::read($section)`                |
 | `Mdgascar\MalagasyIntl\Laravel\Rules\AllowedSign`    | `Mdgascar\MalagasyIntl\Ariary\AllowedSign`          |
 
+The core `Malagasy` facade is bound in the container with your `ariary` config: `app(Malagasy::class)->money(1500)`, or type-hint `Malagasy` in a constructor.
+
 ## 0.9.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with

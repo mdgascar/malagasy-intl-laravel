@@ -13,6 +13,7 @@ use Illuminate\Validation\Validator;
 use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
+use Mdgascar\MalagasyIntl\Malagasy;
 
 /**
  * Registered automatically by Laravel package discovery.
@@ -49,6 +50,10 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
 
                 return AriaryFormatConfig::read(\is_array($section) ? $section : []);
             },
+        );
+        $this->app->singleton(
+            Malagasy::class,
+            static fn(Application $app): Malagasy => new Malagasy(ariary: $app->make(AriaryFormatSettings::class)),
         );
         $this->app->singleton(BladeDirectives::class);
     }

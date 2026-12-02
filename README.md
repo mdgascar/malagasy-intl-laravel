@@ -17,6 +17,8 @@ composer require mdgascar/malagasy-intl-laravel
 
 Laravel discovers the service provider on its own.
 
+The core `Malagasy` facade is bound in the container with your `ariary` config: `app(Malagasy::class)->money(1500)`, or type-hint `Malagasy` in a constructor.
+
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:

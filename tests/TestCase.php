@@ -7,6 +7,7 @@ namespace Mdgascar\MalagasyIntl\Laravel\Tests;
 use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\BladeDirectives;
 use Mdgascar\MalagasyIntl\Laravel\MalagasyIntlServiceProvider;
+use Mdgascar\MalagasyIntl\Malagasy;
 use Orchestra\Testbench\TestCase as Testbench;
 
 abstract class TestCase extends Testbench
@@ -28,6 +29,7 @@ abstract class TestCase extends Testbench
     {
         $this->app?->forgetInstance(AriaryFormatSettings::class);
         $this->app?->forgetInstance(BladeDirectives::class);
+        $this->app?->forgetInstance(Malagasy::class);
         config()->set(MalagasyIntlServiceProvider::NAME . '.ariary.' . $key, $value);
     }
 }
