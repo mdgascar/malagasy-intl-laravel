@@ -33,7 +33,7 @@ use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 $request->validate([
     'phone' => ['required', 'mg_phone'],   // or new MalagasyPhone()
     'mobile' => ['required', 'mg_phone:mobile'], // mobile only, e.g. for SMS
-    'total' => ['required', 'mg_ariary'],  // or new AriaryAmount()
+    'total' => ['required', 'mg_ariary'],  // or an AriaryAmount parameter of rules()
 ]);
 ```
 
@@ -49,7 +49,7 @@ $request->validate([
 | `mg_datetime` / `MalagasyText(ReadableText::DateTime)`     | `2026-11-23T14:30`                                                                                                         | `2026-11-23`                                                  |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
-bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` (from the core) than the app's config.
+bool. `new AriaryAmount($settings)` reads with other `AriaryFormatSettings` (from the core) than the app's config. In a form request, type-hint it: `rules(AriaryAmount $total)` gets the app's config from the container, and `$total->allowing(AllowedSign::Any)` also accepts negative amounts.
 
 Messages come in English and French and follow the app locale. To change them or add a
 language, run `php artisan vendor:publish --tag=malagasy-intl-lang` and edit or add

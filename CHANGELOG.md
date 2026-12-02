@@ -4,6 +4,19 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.11.0
+
+Rules and casts now take their settings by injection, so no rule or cast looks up the container
+itself. **Breaking:**
+
+| Before                                     | Now                                                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `new AriaryAmount()`                       | `new AriaryAmount($settings)`, or a `rules(AriaryAmount $total)` parameter the container fills |
+| `new AriaryAmount(sign: AllowedSign::Any)` | `$total->allowing(AllowedSign::Any)`                                                           |
+| `new AsAriary($settings)`                  | `new AriaryCast($settings)`; models still use `AsAriary::class`                                |
+
+`'mg_ariary'` and `'mg_ariary:negative'` in a rules array, and `AsAriary::class` in a model, do not change.
+
 ## 0.10.0
 
 Requires `mdgascar/malagasy-intl` ^0.17 (spec 0.16.0). **Breaking:** times are said with `ora`
