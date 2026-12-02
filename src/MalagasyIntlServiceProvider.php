@@ -92,7 +92,7 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
      */
     private static function defaultMessage(string $message, string $attribute, string $rule, array $parameters, Validator $validator): string
     {
-        if ($message !== 'validation.' . $rule) {
+        if ($message !== ValidationMessages::appKey($rule)) {
             return $message;
         }
         $translated = $validator->getTranslator()->get(ValidationMessages::validationKey(ValidationMessages::messageName($rule, $parameters)));

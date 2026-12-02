@@ -37,9 +37,6 @@ final readonly class AriaryAmount implements ValidationRule
     }
 
     /**
-     * Example: with the default config, `(new AriaryAmount())->passes('Ar 1 500')` is `true`.
-     */
-    /**
      * The rule for the string form: `mg_ariary` (0 and up) or `mg_ariary:negative`.
      *
      * @param array<mixed> $parameters
@@ -49,6 +46,9 @@ final readonly class AriaryAmount implements ValidationRule
         return new self($settings, \in_array(self::NEGATIVE, $parameters, true) ? AllowedSign::Any : AllowedSign::NotNegative);
     }
 
+    /**
+     * Example: with the default config, `(new AriaryAmount())->passes('Ar 1 500')` is `true`.
+     */
     public function passes(mixed $value): bool
     {
         $amount = $this->settings->tryParse($value);
