@@ -11,6 +11,7 @@ use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
 use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Laravel\Rules\AllowedSign;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
@@ -52,9 +53,13 @@ final class ValidationTest extends TestCase
         foreach (['string rule' => AriaryAmount::NAME, 'rule object' => new AriaryAmount()] as $form => $rule) {
             yield "ariary {$form}, text" => [$rule, self::VALID_AMOUNT, true];
             yield "ariary {$form}, JSON number" => [$rule, self::JSON_AMOUNT, true];
-            yield "ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, true];
+            yield "ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, false];
             yield "ariary {$form}, a dot is not a decimal point" => [$rule, self::DOT_DECIMAL_TEXT, false];
             yield "ariary {$form}, not an amount" => [$rule, 'abc', false];
+        }
+        $negativeRule = AriaryAmount::NAME . ':' . AriaryAmount::NEGATIVE;
+        foreach (['string rule' => $negativeRule, 'rule object' => new AriaryAmount(sign: AllowedSign::Any)] as $form => $rule) {
+            yield "signed ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, true];
         }
     }
 

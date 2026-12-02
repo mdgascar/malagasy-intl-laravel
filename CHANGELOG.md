@@ -10,6 +10,9 @@ Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are
 the symbol after them by default (`1 500 Ar`); set `symbol_position` to `before` to keep
 `Ar 1 500`. Negative amounts are written and accepted (`-1 500 Ar`).
 
+The `mg_ariary` rule and `AriaryAmount` accept amounts from 0 up; `mg_ariary:negative` or
+`new AriaryAmount(sign: AllowedSign::Any)` also accept negative amounts (refunds, balances).
+
 ## 0.8.0
 
 Requires `mdgascar/malagasy-intl` ^0.15 (spec 0.14.0). New grouping value `none`: amounts are

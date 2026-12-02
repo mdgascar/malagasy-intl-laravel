@@ -39,7 +39,7 @@ $request->validate([
 | --- | --- | --- |
 | `mg_phone` / `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line) | `031 12 345 67` (no operator), anything not text |
 | `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
 bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` than the app's config.
