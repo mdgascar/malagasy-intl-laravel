@@ -23,7 +23,9 @@ final class BladeTest extends TestCase
     private const int TRADITIONAL_NUMBER = 30_000_000;
     /** A float this large has lost its decimals; text keeps them (core spec words rule 13). */
     private const string EXACT_TEXT = '2000000000000000.9';
-    private const array DIRECTIVE_NAMES = ['ariary', 'mgPhone', 'mgSpell', 'mgOrdinal', 'mgDate', 'mgTime', 'mgDateTime'];
+    private const array DIRECTIVE_NAMES = ['ariary', 'mgPhone', 'mgSpell', 'mgOrdinal', 'mgDate', 'mgTime', 'mgDateTime', 'mgPhoneInput', 'mgAmountInput'];
+    private const string TYPED_PHONE = '0341234';
+    private const string TYPED_AMOUNT = '1500';
     private const int YEAR = 2026;
     private const int MONTH = 11;
     private const int DAY = 23;
@@ -57,6 +59,10 @@ final class BladeTest extends TestCase
             ['v' => self::TRADITIONAL_NUMBER],
             'telo safatsiroa',
         ];
+        yield 'phone typed' => ['@mgPhoneInput($v)', ['v' => self::TYPED_PHONE], '034 12 34'];
+        yield 'phone typed, nothing' => ['@mgPhoneInput($v)', ['v' => null], ''];
+        yield 'amount typed' => ['@mgAmountInput($v)', ['v' => self::TYPED_AMOUNT], "1\u{00A0}500"];
+        yield 'amount typed, nothing' => ['@mgAmountInput($v)', ['v' => null], ''];
         yield 'date and time from text' => ['@mgDateTime($v)', ['v' => self::ISO_DATE_TIME], self::DATE_TIME_WORDS];
         yield 'date and time from a DateTime' => [
             '@mgDateTime($v, \Mdgascar\MalagasyIntl\DateTime\DateStyle::Full)',

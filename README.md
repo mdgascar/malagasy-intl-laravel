@@ -42,6 +42,11 @@ $request->validate([
 | `mg_phone` / `MalagasyPhone`                               | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line)                                                         | `031 12 345 67` (no operator), anything not text              |
 | `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67`                                                                                                            | `020 22 421 19` (fixed line)                                  |
 | `mg_ariary` / `AriaryAmount`                               | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `mg_words` / `MalagasyText(ReadableText::Words)`           | `iraika amby roapolo`                                                                                                      | `abc`                                                         |
+| `mg_ordinal` / `MalagasyText(ReadableText::Ordinal)`       | `fahatelo`                                                                                                                 | `telo`                                                        |
+| `mg_date` / `MalagasyText(ReadableText::Date)`             | `2026-11-23`, `23 Novambra 2026`                                                                                           | `2026-02-30`                                                  |
+| `mg_time` / `MalagasyText(ReadableText::Time)`             | `14:30`, `amin'ny roa ora sy telopolo minitra tolakandro`                                                                  | `25:00`                                                       |
+| `mg_datetime` / `MalagasyText(ReadableText::DateTime)`     | `2026-11-23T14:30`                                                                                                         | `2026-11-23`                                                  |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
 bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` (from the core) than the app's config.
@@ -89,6 +94,8 @@ Assigning parses the value, so an invalid phone number or amount throws
 @mgOrdinal(3)              {{-- fahatelo --}}
 @mgTime('14:30')           {{-- amin'ny roa ora sy telopolo minitra tolakandro --}}
 @mgDateTime($order->created_at) {{-- 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro --}}
+@mgPhoneInput($old)       {{-- 034 12 34: a phone field as typed --}}
+@mgAmountInput($old)      {{-- 1 500: an amount field as typed --}}
 @mgDate($order->created_at) {{-- 27 Novambra 2026 --}}
 
 @mgPhone($order->phone, \Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat::International)

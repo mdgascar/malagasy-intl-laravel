@@ -106,4 +106,21 @@ final readonly class BladeDirectives
             default => MalagasyDateTime::fromString($dateTime)->spell($style),
         };
     }
+
+    /**
+     * `@mgPhoneInput($old)` prints a phone field as typed, grouped like a number: `034 12 34`.
+     */
+    public function phoneInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : PhoneNumber::formatInput($text);
+    }
+
+    /**
+     * `@mgAmountInput($old)` prints an amount field as typed, grouped with the configured
+     * separators: `1 500`.
+     */
+    public function amountInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : $this->ariary->formatInput($text);
+    }
 }
