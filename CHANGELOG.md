@@ -22,7 +22,7 @@ time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3)
 
 The core `Malagasy` facade is bound in the container with your `ariary` config: `app(Malagasy::class)->money(1500)`, or type-hint `Malagasy` in a constructor.
 
-New validation rules for text the core reads, in digits or Malagasy words: `mg_words`, `mg_ordinal`, `mg_date`, `mg_time` and `mg_datetime` (or `new MalagasyText(ReadableText::Date)`), with English and French messages. New Blade directives `@mgPhoneInput` and `@mgAmountInput` group a field as the user types, for example to redisplay `old('phone')`.
+New validation rules for text the core reads, in digits or Malagasy words: `mg_words`, `mg_ordinal`, `mg_date`, `mg_time` and `mg_datetime` (or `new MalagasyText(ReadableText::Date)`, with `ReadableText` from the core), with English and French messages. New Blade directives `@mgPhoneInput` and `@mgAmountInput` group a field as the user types, for example to redisplay `old('phone')`.
 
 ## 0.9.0
 

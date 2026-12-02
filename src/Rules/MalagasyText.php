@@ -6,6 +6,7 @@ namespace Mdgascar\MalagasyIntl\Laravel\Rules;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Mdgascar\MalagasyIntl\Laravel\ValidationMessages;
+use Mdgascar\MalagasyIntl\ReadableText;
 
 /**
  * Passes for text the core can read as number words, an ordinal, a date, a time or a date and

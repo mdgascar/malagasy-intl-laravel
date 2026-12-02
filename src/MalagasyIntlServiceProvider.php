@@ -14,8 +14,8 @@ use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyText;
-use Mdgascar\MalagasyIntl\Laravel\Rules\ReadableText;
 use Mdgascar\MalagasyIntl\Malagasy;
+use Mdgascar\MalagasyIntl\ReadableText;
 
 /**
  * Registered automatically by Laravel package discovery.

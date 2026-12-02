@@ -15,9 +15,9 @@ use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyText;
-use Mdgascar\MalagasyIntl\Laravel\Rules\ReadableText;
 use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
+use Mdgascar\MalagasyIntl\ReadableText;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ValidationTest extends TestCase
