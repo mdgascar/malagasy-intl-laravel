@@ -35,14 +35,14 @@ $request->validate([
 ]);
 ```
 
-| Rule | Passes for | Fails for |
-| --- | --- | --- |
-| `mg_phone` / `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line) | `031 12 345 67` (no operator), anything not text |
-| `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| Rule                                                       | Passes for                                                                                                                 | Fails for                                                     |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `mg_phone` / `MalagasyPhone`                               | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line)                                                         | `031 12 345 67` (no operator), anything not text              |
+| `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67`                                                                                                            | `020 22 421 19` (fixed line)                                  |
+| `mg_ariary` / `AriaryAmount`                               | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
-bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` than the app's config.
+bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` (from the core) than the app's config.
 
 Messages come in English and French and follow the app locale. To change them or add a
 language, run `php artisan vendor:publish --tag=malagasy-intl-lang` and edit or add
@@ -103,12 +103,12 @@ prints nothing for `null`, and escapes its output.
 Only Ariary amounts have options. Publish the config with
 `php artisan vendor:publish --tag=malagasy-intl`, or set the environment variables:
 
-| Key | Env | Values | Default |
-| --- | --- | --- | --- |
-| `ariary.grouping` | `MALAGASY_INTL_ARIARY_GROUPING` | `space`, `dot`, `comma`, `none` | `space` |
-| `ariary.symbol_position` | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION` | `after`, `before` | `after` |
-| `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`) | `symbol` |
-| `ariary.decimal` | `MALAGASY_INTL_ARIARY_DECIMAL` | `comma`, `dot` | `comma` |
+| Key                       | Env                                     | Values                          | Default  |
+| ------------------------- | --------------------------------------- | ------------------------------- | -------- |
+| `ariary.grouping`         | `MALAGASY_INTL_ARIARY_GROUPING`         | `space`, `dot`, `comma`, `none` | `space`  |
+| `ariary.symbol_position`  | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION`  | `after`, `before`               | `after`  |
+| `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`)        | `symbol` |
+| `ariary.decimal`          | `MALAGASY_INTL_ARIARY_DECIMAL`          | `comma`, `dot`                  | `comma`  |
 
 `@ariary` writes with these options. `mg_ariary` and `AsAriary` read every Malagasy
 separator (space or dot) with the configured decimal separator. With `grouping` set to

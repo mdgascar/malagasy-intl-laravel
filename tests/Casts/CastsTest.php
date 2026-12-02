@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Mdgascar\MalagasyIntl\Laravel\Tests\Casts;
 
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
 use Mdgascar\MalagasyIntl\ErrorCode;
-use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Casts\AsAriary;
 use Mdgascar\MalagasyIntl\Laravel\Tests\Fixtures\Order;
 use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;

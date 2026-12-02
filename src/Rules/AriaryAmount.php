@@ -6,7 +6,8 @@ namespace Mdgascar\MalagasyIntl\Laravel\Rules;
 
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\ValidationMessages;
 
 /**
@@ -23,7 +24,6 @@ final readonly class AriaryAmount implements ValidationRule
     /** String rule parameter that also accepts negative amounts: `mg_ariary:negative`. */
     public const string NEGATIVE = 'negative';
 
-    private const string MINUS = '-';
 
     private AriaryFormatSettings $settings;
 
@@ -51,9 +51,7 @@ final readonly class AriaryAmount implements ValidationRule
      */
     public function passes(mixed $value): bool
     {
-        $amount = $this->settings->tryParse($value);
-
-        return $amount !== null && ($this->sign === AllowedSign::Any || !str_starts_with($amount->digits, self::MINUS));
+        return $this->sign->accepts($this->settings->tryParse($value));
     }
 
     public function validate(string $attribute, mixed $value, \Closure $fail): void

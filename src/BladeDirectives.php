@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MalagasyIntl\Laravel;
 
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\DateTime\DateStyle;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDate;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDateTime;

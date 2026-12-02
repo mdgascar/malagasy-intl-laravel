@@ -10,6 +10,7 @@ use Illuminate\Contracts\Validation\Factory as ValidationFactory;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Validator;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 
@@ -46,7 +47,7 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
             static function (Application $app): AriaryFormatSettings {
                 $section = $app->make(Config::class)->get(self::ARIARY_SECTION);
 
-                return AriaryFormatSettings::fromConfig(\is_array($section) ? $section : []);
+                return AriaryFormatConfig::read(\is_array($section) ? $section : []);
             },
         );
         $this->app->singleton(BladeDirectives::class);
