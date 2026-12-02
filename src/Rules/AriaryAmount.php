@@ -6,7 +6,8 @@ namespace Mdgascar\MalagasyIntl\Laravel\Rules;
 
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\ValidationMessages;
 
 /**
@@ -20,15 +21,29 @@ final readonly class AriaryAmount implements ValidationRule
 {
     public const string NAME = 'mg_ariary';
 
+    /** String rule parameter that also accepts negative amounts: `mg_ariary:negative`. */
+    public const string NEGATIVE = 'negative';
+
+
     private AriaryFormatSettings $settings;
 
     /**
      * @param AriaryFormatSettings|null $settings how to read amounts; the app's config when omitted,
      *                                    since rules are usually built with `new` in a rules array
      */
-    public function __construct(?AriaryFormatSettings $settings = null)
+    public function __construct(?AriaryFormatSettings $settings = null, private AllowedSign $sign = AllowedSign::NotNegative)
     {
         $this->settings = $settings ?? Container::getInstance()->make(AriaryFormatSettings::class);
+    }
+
+    /**
+     * The rule for the string form: `mg_ariary` (0 and up) or `mg_ariary:negative`.
+     *
+     * @param array<mixed> $parameters
+     */
+    public static function fromParameters(array $parameters, AriaryFormatSettings $settings): self
+    {
+        return new self($settings, \in_array(self::NEGATIVE, $parameters, true) ? AllowedSign::Any : AllowedSign::NotNegative);
     }
 
     /**
@@ -36,7 +51,7 @@ final readonly class AriaryAmount implements ValidationRule
      */
     public function passes(mixed $value): bool
     {
-        return $this->settings->tryParse($value) !== null;
+        return $this->sign->accepts($this->settings->tryParse($value));
     }
 
     public function validate(string $attribute, mixed $value, \Closure $fail): void

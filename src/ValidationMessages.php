@@ -12,6 +12,8 @@ final class ValidationMessages
 {
     public const string NAMESPACE = 'malagasy-intl';
 
+    private const string APP_KEY_PREFIX = 'validation.';
+
     /**
      * The message of a rule with its parameters: `mg_phone:mobile` has its own,
      * `mg_phone_mobile`.
@@ -23,6 +25,15 @@ final class ValidationMessages
         $parameter = $parameters[0] ?? null;
 
         return \is_string($parameter) && $parameter !== '' ? $rule . '_' . $parameter : $rule;
+    }
+
+    /**
+     * The key Laravel gives a string rule's message when the app has not translated it, e.g.
+     * `validation.mg_phone`.
+     */
+    public static function appKey(string $rule): string
+    {
+        return self::APP_KEY_PREFIX . $rule;
     }
 
     /**

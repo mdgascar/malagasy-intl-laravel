@@ -28,7 +28,7 @@
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/validation": "^12.0 || ^13.0",
         "illuminate/view": "^12.0 || ^13.0",
-        "mdgascar/malagasy-intl": "^0.15"
+        "mdgascar/malagasy-intl": "^0.17"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",

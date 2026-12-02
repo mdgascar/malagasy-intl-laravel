@@ -7,18 +7,22 @@ namespace Mdgascar\MalagasyIntl\Laravel\Tests\Rules;
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Validator;
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
-use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
+use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyText;
 use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
+use Mdgascar\MalagasyIntl\ReadableText;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ValidationTest extends TestCase
 {
+    private const int NUMBER_NOT_TEXT = 20261123;
     private const string FIELD = 'field';
     private const string VALID_PHONE = '034 12 345 67';
     /** 031 is not assigned to any operator. */
@@ -56,6 +60,47 @@ final class ValidationTest extends TestCase
             yield "ariary {$form}, a dot is not a decimal point" => [$rule, self::DOT_DECIMAL_TEXT, false];
             yield "ariary {$form}, not an amount" => [$rule, 'abc', false];
         }
+        $negativeRule = AriaryAmount::NAME . ':' . AriaryAmount::NEGATIVE;
+        foreach (['string rule' => $negativeRule, 'rule object' => new AriaryAmount(sign: AllowedSign::Any)] as $form => $rule) {
+            yield "signed ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, true];
+        }
+    }
+
+    /**
+     * @return iterable<string, array{ReadableText, mixed, bool}>
+     */
+    public static function readableTexts(): iterable
+    {
+        yield 'words' => [ReadableText::Words, 'iraika amby roapolo', true];
+        yield 'words, not words' => [ReadableText::Words, 'abc', false];
+        yield 'words, not text' => [ReadableText::Words, [], false];
+        yield 'ordinal' => [ReadableText::Ordinal, 'fahatelo', true];
+        yield 'ordinal, a cardinal' => [ReadableText::Ordinal, 'telo', false];
+        yield 'date in digits' => [ReadableText::Date, '2026-11-23', true];
+        yield 'date in words' => [ReadableText::Date, '23 Novambra 2026', true];
+        yield 'date, not a day' => [ReadableText::Date, '2026-02-30', false];
+        yield 'date, not text' => [ReadableText::Date, self::NUMBER_NOT_TEXT, false];
+        yield 'time in digits' => [ReadableText::Time, '14:30', true];
+        yield 'time in words' => [ReadableText::Time, "amin'ny roa ora sy telopolo minitra tolakandro", true];
+        yield 'time, not an hour' => [ReadableText::Time, '25:00', false];
+        yield 'date and time in digits' => [ReadableText::DateTime, '2026-11-23T14:30', true];
+        yield 'date and time in words' => [ReadableText::DateTime, "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro", true];
+        yield 'date and time, a date only' => [ReadableText::DateTime, '2026-11-23', false];
+    }
+
+    #[DataProvider('readableTexts')]
+    public function testEachReadableTextPassesOrFailsInBothForms(ReadableText $kind, mixed $value, bool $passes): void
+    {
+        self::assertSame($passes, !$this->validate($value, $kind->value)->fails());
+        self::assertSame($passes, !$this->validate($value, new MalagasyText($kind))->fails());
+    }
+
+    public function testTheMessageOfAReadableTextFollowsTheAppLocale(): void
+    {
+        $this->app?->setLocale('fr');
+
+        self::assertSame(['Le champ field doit être une date valide.'], $this->validate('x', new MalagasyText(ReadableText::Date))->errors()->get(self::FIELD));
+        self::assertSame(['Le champ field doit être une heure valide.'], $this->validate('x', ReadableText::Time->value)->errors()->get(self::FIELD));
     }
 
     #[DataProvider('cases')]
