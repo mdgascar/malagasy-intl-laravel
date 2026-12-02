@@ -10,8 +10,12 @@ use Illuminate\Contracts\Validation\Factory as ValidationFactory;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Validator;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Laravel\Rules\AriaryAmount;
 use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
+use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyText;
+use Mdgascar\MalagasyIntl\Malagasy;
+use Mdgascar\MalagasyIntl\ReadableText;
 
 /**
  * Registered automatically by Laravel package discovery.
@@ -36,6 +40,8 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
         'mgDate' => 'date',
         'mgTime' => 'time',
         'mgDateTime' => 'dateTime',
+        'mgPhoneInput' => 'phoneInput',
+        'mgAmountInput' => 'amountInput',
     ];
 
     public function register(): void
@@ -46,8 +52,12 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
             static function (Application $app): AriaryFormatSettings {
                 $section = $app->make(Config::class)->get(self::ARIARY_SECTION);
 
-                return AriaryFormatSettings::fromConfig(\is_array($section) ? $section : []);
+                return AriaryFormatConfig::read(\is_array($section) ? $section : []);
             },
+        );
+        $this->app->singleton(
+            Malagasy::class,
+            static fn(Application $app): Malagasy => new Malagasy(ariary: $app->make(AriaryFormatSettings::class)),
         );
         $this->app->singleton(BladeDirectives::class);
     }
@@ -70,6 +80,9 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
             MalagasyPhone::NAME => static fn(array $parameters): MalagasyPhone => MalagasyPhone::fromParameters($parameters),
             AriaryAmount::NAME => fn(array $parameters): AriaryAmount => AriaryAmount::fromParameters($parameters, $this->app->make(AriaryFormatSettings::class)),
         ];
+        foreach (ReadableText::cases() as $kind) {
+            $rules[$kind->value] = static fn(): MalagasyText => new MalagasyText($kind);
+        }
         foreach ($rules as $name => $rule) {
             $validation->extend($name, static fn(string $attribute, mixed $value, array $parameters): bool => $rule($parameters)->passes($value));
             $validation->replacer($name, self::defaultMessage(...));
@@ -92,7 +105,7 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
      */
     private static function defaultMessage(string $message, string $attribute, string $rule, array $parameters, Validator $validator): string
     {
-        if ($message !== 'validation.' . $rule) {
+        if ($message !== ValidationMessages::appKey($rule)) {
             return $message;
         }
         $translated = $validator->getTranslator()->get(ValidationMessages::validationKey(ValidationMessages::messageName($rule, $parameters)));

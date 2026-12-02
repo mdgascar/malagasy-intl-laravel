@@ -17,6 +17,8 @@ composer require mdgascar/malagasy-intl-laravel
 
 Laravel discovers the service provider on its own.
 
+The core `Malagasy` facade is bound in the container with your `ariary` config: `app(Malagasy::class)->money(1500)`, or type-hint `Malagasy` in a constructor.
+
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:
@@ -35,14 +37,19 @@ $request->validate([
 ]);
 ```
 
-| Rule | Passes for | Fails for |
-| --- | --- | --- |
-| `mg_phone` / `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line) | `031 12 345 67` (no operator), anything not text |
-| `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `mg_ariary` / `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| Rule                                                       | Passes for                                                                                                                 | Fails for                                                     |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `mg_phone` / `MalagasyPhone`                               | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line)                                                         | `031 12 345 67` (no operator), anything not text              |
+| `mg_phone:mobile` / `MalagasyPhone(PhoneLineType::Mobile)` | `034 12 345 67`                                                                                                            | `020 22 421 19` (fixed line)                                  |
+| `mg_ariary` / `AriaryAmount`                               | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON; negatives only with `mg_ariary:negative` or `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `mg_words` / `MalagasyText(ReadableText::Words)`           | `iraika amby roapolo`                                                                                                      | `abc`                                                         |
+| `mg_ordinal` / `MalagasyText(ReadableText::Ordinal)`       | `fahatelo`                                                                                                                 | `telo`                                                        |
+| `mg_date` / `MalagasyText(ReadableText::Date)`             | `2026-11-23`, `23 Novambra 2026`                                                                                           | `2026-02-30`                                                  |
+| `mg_time` / `MalagasyText(ReadableText::Time)`             | `14:30`, `amin'ny roa ora sy telopolo minitra tolakandro`                                                                  | `25:00`                                                       |
+| `mg_datetime` / `MalagasyText(ReadableText::DateTime)`     | `2026-11-23T14:30`                                                                                                         | `2026-11-23`                                                  |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
-bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` than the app's config.
+bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` (from the core) than the app's config.
 
 Messages come in English and French and follow the app locale. To change them or add a
 language, run `php artisan vendor:publish --tag=malagasy-intl-lang` and edit or add
@@ -85,8 +92,10 @@ Assigning parses the value, so an invalid phone number or amount throws
 @mgPhone($order->phone)    {{-- 034 12 345 67 --}}
 @mgSpell(2026)             {{-- enina amby roapolo sy roa arivo --}}
 @mgOrdinal(3)              {{-- fahatelo --}}
-@mgTime('14:30')           {{-- amin'ny roa sy telopolo minitra tolakandro --}}
-@mgDateTime($order->created_at) {{-- 23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro --}}
+@mgTime('14:30')           {{-- amin'ny roa ora sy telopolo minitra tolakandro --}}
+@mgDateTime($order->created_at) {{-- 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro --}}
+@mgPhoneInput($old)       {{-- 034 12 34: a phone field as typed --}}
+@mgAmountInput($old)      {{-- 1 500: an amount field as typed --}}
 @mgDate($order->created_at) {{-- 27 Novambra 2026 --}}
 
 @mgPhone($order->phone, \Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat::International)
@@ -103,12 +112,12 @@ prints nothing for `null`, and escapes its output.
 Only Ariary amounts have options. Publish the config with
 `php artisan vendor:publish --tag=malagasy-intl`, or set the environment variables:
 
-| Key | Env | Values | Default |
-| --- | --- | --- | --- |
-| `ariary.grouping` | `MALAGASY_INTL_ARIARY_GROUPING` | `space`, `dot`, `comma`, `none` | `space` |
-| `ariary.symbol_position` | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION` | `after`, `before` | `after` |
-| `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`) | `symbol` |
-| `ariary.decimal` | `MALAGASY_INTL_ARIARY_DECIMAL` | `comma`, `dot` | `comma` |
+| Key                       | Env                                     | Values                          | Default  |
+| ------------------------- | --------------------------------------- | ------------------------------- | -------- |
+| `ariary.grouping`         | `MALAGASY_INTL_ARIARY_GROUPING`         | `space`, `dot`, `comma`, `none` | `space`  |
+| `ariary.symbol_position`  | `MALAGASY_INTL_ARIARY_SYMBOL_POSITION`  | `after`, `before`               | `after`  |
+| `ariary.currency_display` | `MALAGASY_INTL_ARIARY_CURRENCY_DISPLAY` | `symbol`, `code` (`MGA`)        | `symbol` |
+| `ariary.decimal`          | `MALAGASY_INTL_ARIARY_DECIMAL`          | `comma`, `dot`                  | `comma`  |
 
 `@ariary` writes with these options. `mg_ariary` and `AsAriary` read every Malagasy
 separator (space or dot) with the configured decimal separator. With `grouping` set to

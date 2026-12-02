@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MalagasyIntl\Laravel;
 
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\DateTime\DateStyle;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDate;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDateTime;
@@ -81,7 +82,7 @@ final readonly class BladeDirectives
     }
 
     /**
-     * `@mgTime($order->created_at)` prints `amin'ny roa sy telopolo minitra tolakandro`. Text must be a
+     * `@mgTime($order->created_at)` prints `amin'ny roa ora sy telopolo minitra tolakandro`. Text must be a
      * time such as `14:30`.
      */
     public function time(\DateTimeInterface|string|null $time): string
@@ -94,7 +95,7 @@ final readonly class BladeDirectives
     }
 
     /**
-     * `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro`;
+     * `@mgDateTime($order->created_at)` prints `23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro`;
      * pass a `DateStyle` for another date style. Text must be such as `2026-11-23T14:30`.
      */
     public function dateTime(\DateTimeInterface|string|null $dateTime, DateStyle $style = DateStyle::DEFAULT): string
@@ -104,5 +105,22 @@ final readonly class BladeDirectives
             $dateTime instanceof \DateTimeInterface => MalagasyDateTime::fromDateTime($dateTime)->spell($style),
             default => MalagasyDateTime::fromString($dateTime)->spell($style),
         };
+    }
+
+    /**
+     * `@mgPhoneInput($old)` prints a phone field as typed, grouped like a number: `034 12 34`.
+     */
+    public function phoneInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : PhoneNumber::formatInput($text);
+    }
+
+    /**
+     * `@mgAmountInput($old)` prints an amount field as typed, grouped with the configured
+     * separators: `1 500`.
+     */
+    public function amountInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : $this->ariary->formatInput($text);
     }
 }

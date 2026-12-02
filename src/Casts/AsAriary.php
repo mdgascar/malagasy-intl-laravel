@@ -8,8 +8,8 @@ use Illuminate\Container\Container;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\ErrorCode;
-use Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\MalagasyIntlException;
 
 /**

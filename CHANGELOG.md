@@ -4,6 +4,26 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.10.0
+
+Requires `mdgascar/malagasy-intl` ^0.17 (spec 0.16.0). **Breaking:** times are said with `ora`
+(hour) after the hour (`amin'ny roa ora sy telopolo minitra tolakandro` for 14:30). Dates, times
+and phone numbers also accept the forms databases and APIs write: one-digit month and day, a
+time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3), a `(0)` after
+`+261` and a phone number stored as a number.
+
+**Breaking:** two classes moved into the core, so Laravel and Symfony share one copy.
+
+| Before                                               | Now                                                 |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| `Mdgascar\MalagasyIntl\Laravel\AriaryFormatSettings` | `Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings` |
+| `AriaryFormatSettings::fromConfig($section)`         | `AriaryFormatConfig::read($section)`                |
+| `Mdgascar\MalagasyIntl\Laravel\Rules\AllowedSign`    | `Mdgascar\MalagasyIntl\Ariary\AllowedSign`          |
+
+The core `Malagasy` facade is bound in the container with your `ariary` config: `app(Malagasy::class)->money(1500)`, or type-hint `Malagasy` in a constructor.
+
+New validation rules for text the core reads, in digits or Malagasy words: `mg_words`, `mg_ordinal`, `mg_date`, `mg_time` and `mg_datetime` (or `new MalagasyText(ReadableText::Date)`, with `ReadableText` from the core), with English and French messages. New Blade directives `@mgPhoneInput` and `@mgAmountInput` group a field as the user types, for example to redisplay `old('phone')`.
+
 ## 0.9.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with
@@ -29,18 +49,18 @@ the day change at night (`alina` 0–3 and 20–23, `hariva` 18–19).
 Requires `mdgascar/malagasy-intl` ^0.13 (spec 0.12.0). **Breaking: renamed** so each name says
 what it does. Blade directives, rules and casts keep their names and behaviour.
 
-| Before                                  | Now                                          |
-| --------------------------------------- | -------------------------------------------- |
-| Composer `mdgascar/mdg-utils-laravel`   | `mdgascar/malagasy-intl-laravel`             |
-| namespace `Mdgascar\MdgUtils\Laravel`   | `Mdgascar\MalagasyIntl\Laravel`              |
-| `MdgUtilsServiceProvider`               | `MalagasyIntlServiceProvider`                |
-| config file `config/mdg-utils.php`      | `config/malagasy-intl.php`                   |
-| `config('mdg-utils.ariary.…')`          | `config('malagasy-intl.ariary.…')`           |
-| env `MDG_UTILS_ARIARY_*`                | `MALAGASY_INTL_ARIARY_*`                     |
-| publish tag `mdg-utils`                 | `malagasy-intl`                              |
-| translation namespace `mdg-utils::`     | `malagasy-intl::`                            |
-| `AriaryOptions` (`read`, `tryRead`)     | `AriaryFormatSettings` (`parse`, `tryParse`) |
-| `new AriaryAmount(options: …)`, `new AsAriary(options: …)` | `settings: …`             |
+| Before                                                     | Now                                          |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| Composer `mdgascar/mdg-utils-laravel`                      | `mdgascar/malagasy-intl-laravel`             |
+| namespace `Mdgascar\MdgUtils\Laravel`                      | `Mdgascar\MalagasyIntl\Laravel`              |
+| `MdgUtilsServiceProvider`                                  | `MalagasyIntlServiceProvider`                |
+| config file `config/mdg-utils.php`                         | `config/malagasy-intl.php`                   |
+| `config('mdg-utils.ariary.…')`                             | `config('malagasy-intl.ariary.…')`           |
+| env `MDG_UTILS_ARIARY_*`                                   | `MALAGASY_INTL_ARIARY_*`                     |
+| publish tag `mdg-utils`                                    | `malagasy-intl`                              |
+| translation namespace `mdg-utils::`                        | `malagasy-intl::`                            |
+| `AriaryOptions` (`read`, `tryRead`)                        | `AriaryFormatSettings` (`parse`, `tryParse`) |
+| `new AriaryAmount(options: …)`, `new AsAriary(options: …)` | `settings: …`                                |
 
 To upgrade: `composer remove mdgascar/mdg-utils-laravel && composer require
 mdgascar/malagasy-intl-laravel`, rename a published `config/mdg-utils.php` to
