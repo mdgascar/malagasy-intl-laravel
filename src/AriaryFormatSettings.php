@@ -29,7 +29,7 @@ final readonly class AriaryFormatSettings
 
     public function __construct(
         public Grouping $grouping = Grouping::DEFAULT,
-        public SymbolPosition $symbolPosition = SymbolPosition::Before,
+        public SymbolPosition $symbolPosition = SymbolPosition::DEFAULT,
         public DecimalSeparator $decimal = DecimalSeparator::DEFAULT,
         public CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol,
     ) {
@@ -56,14 +56,14 @@ final readonly class AriaryFormatSettings
     {
         return new self(
             self::option($config, self::GROUPING, Grouping::DEFAULT),
-            self::option($config, self::SYMBOL_POSITION, SymbolPosition::Before),
+            self::option($config, self::SYMBOL_POSITION, SymbolPosition::DEFAULT),
             self::option($config, self::DECIMAL, DecimalSeparator::DEFAULT),
             self::option($config, self::CURRENCY_DISPLAY, CurrencyDisplay::Symbol),
         );
     }
 
     /**
-     * Example: with the default config, `format(Ariary::fromInt(1500))` returns `'Ar 1 500'`.
+     * Example: with the default config, `format(Ariary::fromInt(1500))` returns `1 500 Ar`.
      */
     public function format(Ariary $amount): string
     {

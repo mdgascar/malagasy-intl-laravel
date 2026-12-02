@@ -118,7 +118,7 @@ final class CastsTest extends TestCase
     {
         $this->expectException(MalagasyIntlException::class);
 
-        new Order(['total' => -1]);
+        new Order(['total' => INF]);
     }
 
     public function testACastCanBeGivenItsOwnOptions(): void

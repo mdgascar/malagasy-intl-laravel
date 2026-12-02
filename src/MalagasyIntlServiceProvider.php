@@ -68,7 +68,7 @@ final class MalagasyIntlServiceProvider extends ServiceProvider
     {
         $rules = [
             MalagasyPhone::NAME => static fn(array $parameters): MalagasyPhone => MalagasyPhone::fromParameters($parameters),
-            AriaryAmount::NAME => fn(): AriaryAmount => new AriaryAmount($this->app->make(AriaryFormatSettings::class)),
+            AriaryAmount::NAME => fn(array $parameters): AriaryAmount => AriaryAmount::fromParameters($parameters, $this->app->make(AriaryFormatSettings::class)),
         ];
         foreach ($rules as $name => $rule) {
             $validation->extend($name, static fn(string $attribute, mixed $value, array $parameters): bool => $rule($parameters)->passes($value));

@@ -30,7 +30,7 @@ final readonly class BladeDirectives
     ) {}
 
     /**
-     * `@ariary($order->total)` prints `Ar 1 500` with the default config.
+     * `@ariary($order->total)` prints `1 500 Ar` with the default config.
      */
     public function ariary(Ariary|int|float|null $amount): string
     {
