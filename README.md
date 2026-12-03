@@ -9,7 +9,7 @@ numbers, Ariary amounts, number words and dates. Laravel 12 and 13, PHP 8.3+.
 All the parsing and formatting comes from [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php),
 which follows the shared [malagasy-intl spec](https://github.com/mdgascar/malagasy-intl-spec). This
 package only wires it into Laravel. Docs and playground:
-[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/).
+[mdgascar.github.io/malagasy-docs](https://mdgascar.github.io/malagasy-docs/).
 
 ```sh
 composer require mdgascar/malagasy-intl-laravel
@@ -22,7 +22,7 @@ The core `Malagasy` facade is bound in the container with your `ariary` config: 
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:
-[Supported versions](https://mdgascar.github.io/malagasy-intl-docs/docs/supported-versions/).
+[Supported versions](https://mdgascar.github.io/malagasy-docs/docs/supported-versions/).
 
 ## Validation
 

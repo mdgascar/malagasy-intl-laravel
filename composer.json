@@ -18,7 +18,7 @@
         "issues": "https://github.com/mdgascar/malagasy-intl-laravel/issues",
         "source": "https://github.com/mdgascar/malagasy-intl-laravel",
         "security": "https://github.com/mdgascar/malagasy-intl-laravel/security/policy",
-        "docs": "https://mdgascar.github.io/malagasy-intl-docs/"
+        "docs": "https://mdgascar.github.io/malagasy-docs/"
     },
     "require": {
         "php": ">=8.3",
