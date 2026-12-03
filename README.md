@@ -132,7 +132,7 @@ This package has its own version number, following Semantic Versioning, and it s
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the organisation
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the organisation
 [contributing guide](https://github.com/mdgascar/.github/blob/main/CONTRIBUTING.md).
 
 ## License

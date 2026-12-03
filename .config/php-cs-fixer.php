@@ -3,9 +3,10 @@
 declare(strict_types=1);
 
 $finder = (new PhpCsFixer\Finder())
-    ->in([__DIR__ . '/src', __DIR__ . '/tests', __DIR__ . '/config', __DIR__ . '/lang', __DIR__ . '/tools']);
+    ->in([__DIR__ . '/../src', __DIR__ . '/../tests', __DIR__ . '/../config', __DIR__ . '/../lang', __DIR__ . '/../tools']);
 
 return (new PhpCsFixer\Config())
+    ->setCacheFile(__DIR__ . '/../build/php-cs-fixer.cache')
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS' => true,
