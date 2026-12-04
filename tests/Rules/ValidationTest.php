@@ -53,7 +53,7 @@ final class ValidationTest extends TestCase
             yield "mobile {$form}, mobile" => [$rule, self::VALID_PHONE, true];
             yield "mobile {$form}, fixed line" => [$rule, self::FIXED_LINE_PHONE, false];
         }
-        foreach (['string rule' => AriaryAmount::NAME, 'rule object' => new AriaryAmount()] as $form => $rule) {
+        foreach (['string rule' => AriaryAmount::NAME, 'rule object' => new AriaryAmount(new AriaryFormatSettings())] as $form => $rule) {
             yield "ariary {$form}, text" => [$rule, self::VALID_AMOUNT, true];
             yield "ariary {$form}, JSON number" => [$rule, self::JSON_AMOUNT, true];
             yield "ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, false];
@@ -61,7 +61,7 @@ final class ValidationTest extends TestCase
             yield "ariary {$form}, not an amount" => [$rule, 'abc', false];
         }
         $negativeRule = AriaryAmount::NAME . ':' . AriaryAmount::NEGATIVE;
-        foreach (['string rule' => $negativeRule, 'rule object' => new AriaryAmount(sign: AllowedSign::Any)] as $form => $rule) {
+        foreach (['string rule' => $negativeRule, 'rule object' => (new AriaryAmount(new AriaryFormatSettings()))->allowing(AllowedSign::Any)] as $form => $rule) {
             yield "signed ariary {$form}, negative" => [$rule, -self::JSON_AMOUNT, true];
         }
     }
@@ -117,12 +117,12 @@ final class ValidationTest extends TestCase
         yield 'phone string rule, en' => [MalagasyPhone::NAME, 'en', self::PHONE_MESSAGE_EN];
         yield 'phone rule object, en' => [new MalagasyPhone(), 'en', self::PHONE_MESSAGE_EN];
         yield 'ariary string rule, en' => [AriaryAmount::NAME, 'en', self::AMOUNT_MESSAGE_EN];
-        yield 'ariary rule object, en' => [new AriaryAmount(), 'en', self::AMOUNT_MESSAGE_EN];
+        yield 'ariary rule object, en' => [new AriaryAmount(new AriaryFormatSettings()), 'en', self::AMOUNT_MESSAGE_EN];
         yield 'phone string rule, fr' => [MalagasyPhone::NAME, 'fr', 'Le champ field doit être un numéro de téléphone malgache valide.'];
         yield 'mobile string rule, en' => [self::MOBILE_RULE, 'en', self::MOBILE_MESSAGE_EN];
         yield 'mobile rule object, en' => [new MalagasyPhone(PhoneLineType::Mobile), 'en', self::MOBILE_MESSAGE_EN];
         yield 'mobile string rule, fr' => [self::MOBILE_RULE, 'fr', 'Le champ field doit être un numéro de mobile malgache valide.'];
-        yield 'ariary rule object, a locale without its own file falls back to en' => [new AriaryAmount(), 'mg', self::AMOUNT_MESSAGE_EN];
+        yield 'ariary rule object, a locale without its own file falls back to en' => [new AriaryAmount(new AriaryFormatSettings()), 'mg', self::AMOUNT_MESSAGE_EN];
     }
 
     #[DataProvider('messages')]
@@ -157,7 +157,16 @@ final class ValidationTest extends TestCase
         $this->useAriaryOption('decimal', 'dot');
 
         self::assertFalse($this->validate('1,500.50', AriaryAmount::NAME)->fails());
-        self::assertTrue($this->validate(self::VALID_AMOUNT, new AriaryAmount())->fails());
+        self::assertTrue($this->validate(self::VALID_AMOUNT, $this->app?->make(AriaryAmount::class))->fails());
+    }
+
+    public function testTheContainerBuildsTheRuleAndASignCanBeAllowed(): void
+    {
+        $rule = $this->app?->make(AriaryAmount::class);
+
+        self::assertInstanceOf(AriaryAmount::class, $rule);
+        self::assertFalse($rule->passes(-self::JSON_AMOUNT));
+        self::assertTrue($rule->allowing(AllowedSign::Any)->passes(-self::JSON_AMOUNT));
     }
 
     public function testARuleObjectCanBeGivenItsOwnOptions(): void

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntl\Laravel\Rules;
 
-use Illuminate\Container\Container;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
 use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
@@ -15,7 +14,7 @@ use Mdgascar\MalagasyIntl\Laravel\ValidationMessages;
  * configured convention), or a non-negative number from JSON. Also available as the string
  * rule `mg_ariary`.
  *
- * Example: `['total' => ['required', new AriaryAmount()]]`
+ * Example: `public function rules(AriaryAmount $total): array { return ['total' => ['required', $total]]; }`
  */
 final readonly class AriaryAmount implements ValidationRule
 {
@@ -24,16 +23,20 @@ final readonly class AriaryAmount implements ValidationRule
     /** String rule parameter that also accepts negative amounts: `mg_ariary:negative`. */
     public const string NEGATIVE = 'negative';
 
-
-    private AriaryFormatSettings $settings;
+    /**
+     * @param AriaryFormatSettings $settings how to read amounts; the container gives the app's config
+     *                                       to a rule it builds, e.g. a `rules()` parameter of a form request
+     */
+    public function __construct(private AriaryFormatSettings $settings, private AllowedSign $sign = AllowedSign::NotNegative) {}
 
     /**
-     * @param AriaryFormatSettings|null $settings how to read amounts; the app's config when omitted,
-     *                                    since rules are usually built with `new` in a rules array
+     * The same rule with another sign policy.
+     *
+     * Example: `$total->allowing(AllowedSign::Any)` also accepts `-1 500 Ar`.
      */
-    public function __construct(?AriaryFormatSettings $settings = null, private AllowedSign $sign = AllowedSign::NotNegative)
+    public function allowing(AllowedSign $sign): self
     {
-        $this->settings = $settings ?? Container::getInstance()->make(AriaryFormatSettings::class);
+        return new self($this->settings, $sign);
     }
 
     /**
@@ -47,7 +50,7 @@ final readonly class AriaryAmount implements ValidationRule
     }
 
     /**
-     * Example: with the default config, `(new AriaryAmount())->passes('Ar 1 500')` is `true`.
+     * Example: `(new AriaryAmount(new AriaryFormatSettings()))->passes('Ar 1 500')` is `true`.
      */
     public function passes(mixed $value): bool
     {

@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mdgascar/.github/main/profile/assets/mark.png" alt="md.gascar" width="72"></p>
+
 # malagasy-intl-laravel
 
 [![CI](https://github.com/mdgascar/malagasy-intl-laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/malagasy-intl-laravel/actions/workflows/ci.yml)
@@ -9,7 +11,7 @@ numbers, Ariary amounts, number words and dates. Laravel 12 and 13, PHP 8.3+.
 All the parsing and formatting comes from [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php),
 which follows the shared [malagasy-intl spec](https://github.com/mdgascar/malagasy-intl-spec). This
 package only wires it into Laravel. Docs and playground:
-[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/).
+[mdgascar.github.io/malagasy-docs](https://mdgascar.github.io/malagasy-docs/).
 
 ```sh
 composer require mdgascar/malagasy-intl-laravel
@@ -22,7 +24,7 @@ The core `Malagasy` facade is bound in the container with your `ariary` config: 
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Laravel 12 or 13. Full list:
-[Supported versions](https://mdgascar.github.io/malagasy-intl-docs/docs/supported-versions/).
+[Supported versions](https://mdgascar.github.io/malagasy-docs/docs/supported-versions/).
 
 ## Validation
 
@@ -33,7 +35,7 @@ use Mdgascar\MalagasyIntl\Laravel\Rules\MalagasyPhone;
 $request->validate([
     'phone' => ['required', 'mg_phone'],   // or new MalagasyPhone()
     'mobile' => ['required', 'mg_phone:mobile'], // mobile only, e.g. for SMS
-    'total' => ['required', 'mg_ariary'],  // or new AriaryAmount()
+    'total' => ['required', 'mg_ariary'],  // or an AriaryAmount parameter of rules()
 ]);
 ```
 
@@ -49,7 +51,7 @@ $request->validate([
 | `mg_datetime` / `MalagasyText(ReadableText::DateTime)`     | `2026-11-23T14:30`                                                                                                         | `2026-11-23`                                                  |
 
 Outside a rules array, `(new MalagasyPhone())->passes($value)` returns the same answer as a
-bool. `new AriaryAmount($options)` reads with other `AriaryFormatSettings` (from the core) than the app's config.
+bool. `new AriaryAmount($settings)` reads with other `AriaryFormatSettings` (from the core) than the app's config. In a form request, type-hint it: `rules(AriaryAmount $total)` gets the app's config from the container, and `$total->allowing(AllowedSign::Any)` also accepts negative amounts.
 
 Messages come in English and French and follow the app locale. To change them or add a
 language, run `php artisan vendor:publish --tag=malagasy-intl-lang` and edit or add
@@ -132,7 +134,7 @@ This package has its own version number, following Semantic Versioning, and it s
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the organisation
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the organisation
 [contributing guide](https://github.com/mdgascar/.github/blob/main/CONTRIBUTING.md).
 
 ## License

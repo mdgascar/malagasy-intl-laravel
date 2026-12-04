@@ -10,6 +10,7 @@ use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
 use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\Laravel\Casts\AriaryCast;
 use Mdgascar\MalagasyIntl\Laravel\Casts\AsAriary;
 use Mdgascar\MalagasyIntl\Laravel\Tests\Fixtures\Order;
 use Mdgascar\MalagasyIntl\Laravel\Tests\TestCase;
@@ -123,8 +124,19 @@ final class CastsTest extends TestCase
 
     public function testACastCanBeGivenItsOwnOptions(): void
     {
-        $cast = new AsAriary(new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
+        $cast = new AriaryCast(new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Dot));
 
+        self::assertSame(self::DECIMAL_DIGITS, $cast->set(new Order(), 'total', '1,500.2', []));
+    }
+
+    public function testEloquentGetsTheCastWithTheAppConfig(): void
+    {
+        $this->useAriaryOption('grouping', 'comma');
+        $this->useAriaryOption('decimal', 'dot');
+
+        $cast = AsAriary::castUsing([]);
+
+        self::assertInstanceOf(AriaryCast::class, $cast);
         self::assertSame(self::DECIMAL_DIGITS, $cast->set(new Order(), 'total', '1,500.2', []));
     }
 
